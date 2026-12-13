@@ -7,7 +7,7 @@
    1. Mouse spotlight on bento cards
    2. Scroll-reveal (IntersectionObserver)
    3. Experience timeline data and switcher   -> selectExperience()
-   4. Filterable projects showcase            -> filterProjects()
+   4. Filterable projects showcase            -> filterProjects(), glowProject()
    5. UI and CSS customizer studio            -> toggleCustomizer(), setTheme(), ...
    6. Modals (resume, demo) and clipboard     -> openResumeModal(), copyEmail(), ...
    7. Password entropy analyzer               -> analyzePassword()
@@ -142,6 +142,45 @@ function filterProjects(category) {
     }
   });
 }
+
+// 4b. "Shown in" links (Technical Capabilities) jump to a project card and make its border glow.
+// The glow colour comes from --glow-rgb in css/styles.css, so it follows the selected theme.
+function glowProject(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  if (getComputedStyle(card).display === 'none') filterProjects('all');   // a filter may be hiding this card
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r = card.getBoundingClientRect();
+  const alreadyThere = Math.abs((r.top + r.height / 2) - window.innerHeight / 2) < 40;
+  // Centre the card in the window (scrollTo instead of scrollIntoView, which would also add the CSS scroll-margin)
+  const top = Math.max(0, r.top + window.scrollY - (window.innerHeight - r.height) / 2);
+  window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+
+  let started = false;
+  const start = () => {                         // start the glow once the page has stopped scrolling
+    if (started) return;
+    started = true;
+    clearTimeout(card._glowTimer);              // a second click must not be cut short by the first one's timer
+    card.classList.remove('project-glow');
+    void card.offsetWidth;                      // restart the animation if it is clicked again
+    card.classList.add('project-glow');
+    card.focus({ preventScroll: true });
+    card._glowTimer = setTimeout(() => card.classList.remove('project-glow'), 2800);
+  };
+  if (alreadyThere || reduce) {
+    start();
+  } else {
+    window.addEventListener('scrollend', start, { once: true });
+    setTimeout(start, 1000);                    // fallback for browsers without the scrollend event
+  }
+}
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-project]');
+  if (!link) return;
+  e.preventDefault();
+  glowProject(link.dataset.project);
+});
 
 // 5. Live UI & CSS Customizer Studio
 let currentTheme = 'emerald';

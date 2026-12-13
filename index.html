@@ -436,7 +436,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="projects-grid">
 
         <!-- 1. Password Strength Checker -->
-        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+        <article id="project-password" tabindex="-1" class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
           data-category="security">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -478,7 +478,7 @@
         </article>
 
         <!-- 2. SciCalc -->
-        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+        <article id="project-scicalc" tabindex="-1" class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
           data-category="fullstack">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -521,7 +521,7 @@
         </article>
 
         <!-- 3. Restaurant ratings (Data Science) -->
-        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5" data-category="ai">
+        <article id="project-restaurant" tabindex="-1" class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5" data-category="ai">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <div
@@ -563,7 +563,7 @@
         </article>
 
         <!-- 4. Phishing simulation + access control study -->
-        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+        <article id="project-phishing" tabindex="-1" class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
           data-category="security">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -659,7 +659,7 @@
             </div>
           </div>
           <p class="text-xs text-muted-token pt-4 border-t border-hairline mt-auto min-h-[3.25rem]">
-            Shown in: <a href="#projects" class="text-accent hover:underline">Password Strength Checker, Phishing Simulation</a>
+            Shown in: <a href="#project-password" data-project="project-password" class="text-accent hover:underline">Password Strength Checker</a>, <a href="#project-phishing" data-project="project-phishing" class="text-accent hover:underline">Phishing Simulation</a>
           </p>
         </div>
         <div class="bento-card p-6 flex flex-col gap-5">
@@ -696,7 +696,7 @@
             </div>
           </div>
           <p class="text-xs text-muted-token pt-4 border-t border-hairline mt-auto min-h-[3.25rem]">
-            Shown in: <a href="#projects" class="text-accent hover:underline">Restaurant Ratings Analysis</a>
+            Shown in: <a href="#project-restaurant" data-project="project-restaurant" class="text-accent hover:underline">Restaurant Ratings Analysis</a>
           </p>
         </div>
         <div class="bento-card p-6 flex flex-col gap-5">
@@ -737,7 +737,7 @@
             </div>
           </div>
           <p class="text-xs text-muted-token pt-4 border-t border-hairline mt-auto min-h-[3.25rem]">
-            Shown in: <a href="#projects" class="text-accent hover:underline">SciCalc, Password Strength Checker, this site</a>
+            Shown in: <a href="#project-scicalc" data-project="project-scicalc" class="text-accent hover:underline">SciCalc</a>, <a href="#project-password" data-project="project-password" class="text-accent hover:underline">Password Strength Checker</a>, this site
           </p>
         </div>
       </div>
