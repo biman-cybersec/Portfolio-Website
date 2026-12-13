@@ -47,6 +47,7 @@ document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(e
 const experiences = [
   {
     badge: "6 APR – 6 MAY 2026 • INTERNSHIP",
+    virtual: true,
     role: "Data Science Intern",
     org: "Cognifyz Technologies",
     summary: "A one-month Data Science internship with real-world data analysis tasks, centred on a 9,551-row restaurant dataset. Each of the three levels was written up as a report.",
@@ -59,6 +60,7 @@ const experiences = [
   },
   {
     badge: "COMPLETED 26 FEB 2026 • 2-MONTH PROGRAMME",
+    virtual: true,
     role: "Cyber Security Training & Internship",
     org: "Skill Ladders, in collaboration with Kshitij 2026 (IIT Kharagpur)",
     summary: "A training and internship programme in Cyber Security. Two certificates were issued: one for course completion and one for internship completion with project work.",
@@ -103,6 +105,7 @@ function selectExperience(index) {
           <span class="font-mono text-xs text-accent">${exp.badge}</span>
           <h3 class="text-xl sm:text-2xl font-bold mt-1">${exp.role}</h3>
           <p class="text-xs text-muted-token mt-0.5">${exp.org}</p>
+          ${exp.virtual ? '<span class="inline-block mt-2 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider bg-accent/15 text-accent border border-accent/40">VIRTUAL INTERNSHIP</span>' : ''}
         </div>
       </div>
       <p class="text-sm text-secondary-token leading-relaxed">${exp.summary}</p>
