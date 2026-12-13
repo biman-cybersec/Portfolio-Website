@@ -193,15 +193,15 @@
               </div>
               <div class="flex justify-between">
                 <span class="text-muted-token">"clearance_level":</span>
-                <span class="text-sky-400">"OWASP / NIST Ready"</span>
+                <span class="syn-blue">"OWASP / NIST Ready"</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-muted-token">"hackathons_shipped":</span>
-                <span class="text-amber-400">6+ National Sprints</span>
+                <span class="syn-amber">6+ National Sprints</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-muted-token">"ui_craft_score":</span>
-                <span class="text-emerald-400">99.8% Masterpiece</span>
+                <span class="syn-green">99.8% Masterpiece</span>
               </div>
             </div>
 
@@ -397,7 +397,7 @@
         </div>
 
         <!-- Right Role Detail Inspector -->
-        <div class="lg:col-span-7 bento-card p-6 sm:p-8 flex flex-col justify-between" id="experience-detail">
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 flex flex-col justify-between gap-6" id="experience-detail">
           <!-- Populated dynamically via JS -->
         </div>
       </div>
@@ -908,7 +908,7 @@
           <i data-lucide="palette" class="w-4 h-4 text-accent"></i>
           <h3 class="font-bold text-sm">UI / CSS Masterpiece Studio</h3>
         </div>
-        <button onclick="toggleCustomizer()" class="p-1 rounded-lg hover:bg-white/10 text-muted-token hover:text-white">
+        <button onclick="toggleCustomizer()" class="p-1 rounded-lg icon-btn">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -975,7 +975,7 @@
           </button>
         </div>
         <pre id="css-code-preview"
-          class="p-3 rounded-xl bg-code border border-hairline font-mono text-[10px] text-emerald-300 overflow-x-auto max-h-32 leading-relaxed"></pre>
+          class="p-3 rounded-xl bg-code border border-hairline font-mono text-[10px] syn-green overflow-x-auto max-h-32 leading-relaxed"></pre>
       </div>
     </div>
 
@@ -991,14 +991,14 @@
        DIGITAL RESUME / CV INSPECTOR & PRINT MODAL
        ====================================================================== -->
   <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="bento-card max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 space-y-6 relative shadow-2xl">
+    <div class="bento-card modal-card max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 space-y-6 relative shadow-2xl">
       <div class="flex items-center justify-between border-b border-hairline pb-4 no-print">
         <div class="flex items-center gap-2 font-mono text-xs text-accent">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span>CURRICULUM VITAE // BIMAN SHIL</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="btn-masterpiece px-4 py-2 text-xs flex items-center gap-1.5">
+          <button onclick="printResume()" class="btn-masterpiece px-4 py-2 text-xs flex items-center gap-1.5">
             <i data-lucide="printer" class="w-3.5 h-3.5"></i>
             <span>Print / Save PDF</span>
           </button>
@@ -1054,15 +1054,15 @@
           <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Experience &amp; Key Projects
           </h3>
           <ul class="space-y-2.5 text-xs text-secondary-token list-disc pl-4">
-            <li><strong class="text-white dark:text-inherit">Cybersecurity &amp; Ethical Hacking Intern:</strong>
+            <li><strong>Cybersecurity &amp; Ethical Hacking Intern:</strong>
               Conducted web application vulnerability assessments, SQLi/XSS remediation audits, and network
               reconnaissance labs.</li>
-            <li><strong class="text-white dark:text-inherit">AI &amp; Machine Learning Intern:</strong> Built supervised
+            <li><strong>AI &amp; Machine Learning Intern:</strong> Built supervised
               classification and anomaly-detection pipelines with feature engineering and model optimization.</li>
-            <li><strong class="text-white dark:text-inherit">Cryptographic Password Strength &amp; Entropy
+            <li><strong>Cryptographic Password Strength &amp; Entropy
                 Auditor:</strong> Engineered a real-time Shannon entropy &amp; brute-force estimation analyzer aligned
               with NIST guidelines.</li>
-            <li><strong class="text-white dark:text-inherit">Neural IDS Packet Sentinel:</strong> Trained ensemble ML
+            <li><strong>Neural IDS Packet Sentinel:</strong> Trained ensemble ML
               models to detect malicious network flow anomalies in real time.</li>
           </ul>
         </div>
@@ -1074,13 +1074,13 @@
        LIVE INTERACTIVE PROJECT DEMO MODAL (PASSWORD ENTROPY AUDITOR)
        ====================================================================== -->
   <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="bento-card max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+    <div class="bento-card modal-card max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-hairline pb-3.5">
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i>
           <h3 class="font-bold text-base">Live Password Entropy Auditor</h3>
         </div>
-        <button onclick="closeDemoModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-muted-token">
+        <button onclick="closeDemoModal()" class="p-1.5 rounded-lg icon-btn">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1094,7 +1094,7 @@
           placeholder="Type a sample passphrase to audit..."
           class="w-full px-4 py-3 rounded-xl bg-code border border-hairline focus:border-accent focus:outline-none font-mono text-sm" />
 
-        <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+        <div class="h-2 w-full bg-track rounded-full overflow-hidden">
           <div id="entropy-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 5%"></div>
         </div>
 

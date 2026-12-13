@@ -42,6 +42,13 @@
 
   --card-radius: 20px;
   --glass-blur: 18px;
+
+  /* Helper tokens that must change with the theme */
+  --hover-bg: rgba(255, 255, 255, 0.10);   /* hover fill for icon buttons, bar tracks */
+  --syn-blue: #38BDF8;                     /* hero code box colours */
+  --syn-amber: #FBBF24;
+  --syn-green: #34D399;
+  color-scheme: dark;                      /* native inputs and scrollbars follow the theme */
 }
 
 /* Theme Variant: Electric Indigo */
@@ -90,6 +97,11 @@
   /* #2563EB Royal Blue */
   --border-hairline: rgba(15, 23, 42, 0.09);
   --border-glow: rgba(37, 99, 235, 0.3);
+  --hover-bg: rgba(15, 23, 42, 0.08);
+  --syn-blue: #0369A1;
+  --syn-amber: #B45309;
+  --syn-green: #047857;
+  color-scheme: light;
 }
 
 /* Theme-aware backgrounds for chips, inputs and code blocks */
@@ -155,6 +167,26 @@ body {
     background-color 0.35s ease;
   overflow: hidden;
 }
+
+/* Modal cards must be opaque: they sit on a dark backdrop, so a translucent card
+   would turn dark (and unreadable) in the Light theme. */
+.modal-card {
+  background: rgb(var(--surface-rgb));
+}
+
+/* Theme-aware helpers (used instead of hard-coded white/black utilities) */
+.icon-btn {
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.icon-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+.bg-track { background-color: var(--hover-bg); }
+.syn-blue { color: var(--syn-blue); }
+.syn-amber { color: var(--syn-amber); }
+.syn-green { color: var(--syn-green); }
 
 .bento-card::before {
   content: "";
@@ -291,42 +323,53 @@ body {
   background: rgba(var(--accent-rgb), 0.6);
 }
 
-/* Print / Resume Export Styles */
-@media print {
+/* Print / Resume Export Styles
+   The resume prints on its own only while <html> has the class "printing-resume".
+   js/main.js adds it when you press Print / Save PDF (or Ctrl+P with the resume open)
+   and removes it again afterwards, so Ctrl+P on the normal page still works. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
 
+@media print {
   /* Hide everything except the resume modal */
-  body>*:not(#resume-modal) {
+  html.printing-resume body > *:not(#resume-modal) {
     display: none !important;
   }
 
-  /* Make the modal a normal page, not a popup */
-  #resume-modal {
+  /* Turn the modal into a normal page instead of a popup */
+  html.printing-resume #resume-modal {
     position: static !important;
     display: block !important;
     background: #fff !important;
     padding: 0 !important;
     backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
-  #resume-modal>.bento-card {
+  html.printing-resume #resume-modal > .bento-card {
     max-height: none !important;
     overflow: visible !important;
     max-width: 100% !important;
+    width: 100% !important;
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     background: #fff !important;
     backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     padding: 0 !important;
   }
 
   /* Force readable black-on-white text */
-  #resume-sheet,
-  #resume-sheet * {
+  html.printing-resume #resume-sheet,
+  html.printing-resume #resume-sheet * {
     color: #0f172a !important;
     background: transparent !important;
   }
 
-  #resume-sheet .text-accent {
+  html.printing-resume #resume-sheet .text-accent {
     color: #047857 !important;
   }
 
@@ -334,7 +377,19 @@ body {
     display: none !important;
   }
 
-  body {
+  html.printing-resume {
+    color-scheme: light !important;
+  }
+
+  html.printing-resume,
+  html.printing-resume body {
     background: #fff !important;
+  }
+
+  /* No fades while printing: the snapshot would catch them half-way */
+  html.printing-resume,
+  html.printing-resume * {
+    transition: none !important;
+    animation: none !important;
   }
 }

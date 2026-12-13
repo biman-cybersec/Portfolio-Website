@@ -161,6 +161,8 @@ function setTheme(theme) {
   } else {
     document.documentElement.setAttribute('data-theme', theme);
   }
+  // Keep Tailwind's dark: variants in step with the theme (only Light is a light theme)
+  document.documentElement.classList.toggle('dark', theme !== 'light');
   updateCSSPreview();
   showToast(`Applied "${theme.toUpperCase()}" UI tokens`);
 }
@@ -225,6 +227,18 @@ function closeResumeModal() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
 }
+
+// Print / Save PDF: while the resume is open, print only the resume sheet.
+// The "printing-resume" class switches on the print rules in css/styles.css.
+function printResume() {
+  document.documentElement.classList.add('printing-resume');
+  window.print();
+}
+window.addEventListener('beforeprint', () => {
+  const modal = document.getElementById('resume-modal');
+  if (modal && !modal.classList.contains('hidden')) document.documentElement.classList.add('printing-resume');
+});
+window.addEventListener('afterprint', () => document.documentElement.classList.remove('printing-resume'));
 
 function openProjectDemo() {
   const modal = document.getElementById('demo-modal');
