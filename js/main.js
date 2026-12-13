@@ -46,40 +46,40 @@ document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(e
 // 3. Experience Timeline Data & Switcher
 const experiences = [
   {
-    badge: "2025 • SECURITY INTERNSHIP",
-    role: "Cybersecurity & Ethical Hacking Intern",
-    org: "Security Operations & Vulnerability Research Track",
-    summary: "Executed structured penetration testing labs, web application security audits, and cryptographic hygiene evaluations across simulated enterprise environments.",
+    badge: "COMPLETED 26 FEB 2026 • 2-MONTH PROGRAMME",
+    role: "Cyber Security Training & Internship",
+    org: "Skill Ladders, in collaboration with Kshitij 2026 (IIT Kharagpur)",
+    summary: "A training and internship programme in Cyber Security. Two certificates were issued: one for course completion and one for internship completion with project work.",
     highlights: [
-      "Identified and documented OWASP Top 10 vulnerabilities including SQL Injection, XSS, and broken authentication flows.",
-      "Performed automated and manual network reconnaissance using Nmap, Burp Suite, and Wireshark packet inspection.",
-      "Authored remediation playbooks and engineered a custom Password Strength & Entropy Auditor."
+      "Completed all required modules and projects of the programme.",
+      "Major project: an ethical phishing simulation with 16 informed participants, a static fake login page with no backend, and an anonymous survey. Written up in a 9-page report.",
+      "Minor project: a broken access control case study with a role-based access control (RBAC) fix. Written up in a 7-page report."
     ],
-    tags: ["Penetration Testing", "OWASP Top 10", "Burp Suite", "Kali Linux", "Cryptography"]
+    tags: ["Phishing awareness", "Social engineering", "Access control (RBAC)", "Security reporting"]
   },
   {
-    badge: "2024 • AI / ML INTERNSHIP",
-    role: "AI & Machine Learning Intern",
-    org: "Applied Data Science & Predictive Systems",
-    summary: "Designed end-to-end machine learning pipelines from raw telemetry preprocessing and feature engineering to model validation and inference optimization.",
+    badge: "INTERNSHIP • LEVELS 1 TO 3",
+    role: "Data Science Intern",
+    org: "Restaurant dataset analysis, reports and code on GitHub",
+    summary: "Three levels of tasks on a 9,551-row restaurant dataset, from cleaning and exploration to regression modelling, each written up as a report.",
     highlights: [
-      "Trained classification and anomaly-detection models using Scikit-Learn and PyTorch with cross-validated hyperparameter tuning.",
-      "Reduced false-positive alert rates in network traffic datasets via ensemble tree methods and dimensionality reduction.",
-      "Packaged trained models into lightweight Python inference APIs for real-time dashboard visualization."
+      "Cleaned the data (9 missing Cuisines values filled with \"Unknown\") and explored it by city, price range, table booking and online delivery.",
+      "Compared Linear Regression, Decision Tree and Random Forest models for predicting ratings.",
+      "Wrote three reports; the code and reports are public on GitHub."
     ],
-    tags: ["Python", "Scikit-Learn", "PyTorch", "Feature Engineering", "Anomaly Detection"]
+    tags: ["Python", "Pandas", "Scikit-Learn", "Matplotlib", "Regression"]
   },
   {
-    badge: "2023 — PRESENT • HACKATHON ARENA",
-    role: "Hackathon Security & Systems Architect",
-    org: "GITA Autonomous College & National Sprints",
-    summary: "Collaborated in high-velocity engineering teams to ideate, architect, and pitch working prototypes within 24 to 48-hour hackathon windows.",
+    badge: "2025 — PRESENT • EDUCATION",
+    role: "B.Tech, Computer Science & Engineering",
+    org: "GITA Autonomous College, Bhubaneswar (2025–2029)",
+    summary: "Undergraduate studies in CSE with a focus on cybersecurity and AI/ML, alongside self-directed projects published on GitHub.",
     highlights: [
-      "Owned backend API security, authentication tokens, and ML model integration under strict sprint deadlines.",
-      "Designed sleek, high-contrast command-center UIs that elevated live product demos for judging panels.",
-      "Delivered full-stack threat-scoring and civic-tech solutions with reproducible Git workflows."
+      "Password Strength Checker: about 1,650 common passwords checked, breach lookup using k-anonymity, 81 automated tests.",
+      "SciCalc: an offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser with WebAssembly.",
+      "All projects have public code; see the Projects section for links."
     ],
-    tags: ["Rapid Prototyping", "System Design", "FastAPI", "UI/UX Craft", "Team Leadership"]
+    tags: ["Python", "JavaScript", "Pytest", "Pyodide", "Git & GitHub"]
   }
 ];
 
