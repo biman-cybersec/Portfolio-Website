@@ -46,6 +46,18 @@ document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(e
 // 3. Experience Timeline Data & Switcher
 const experiences = [
   {
+    badge: "6 APR – 6 MAY 2026 • INTERNSHIP",
+    role: "Data Science Intern",
+    org: "Cognifyz Technologies",
+    summary: "A one-month Data Science internship with real-world data analysis tasks, centred on a 9,551-row restaurant dataset. Each of the three levels was written up as a report.",
+    highlights: [
+      "Exploratory data analysis and data cleaning in Python (9 missing Cuisines values filled with \"Unknown\"), then insight extraction by city, cuisine, price range, table booking and online delivery.",
+      "Data visualisation of rating, pricing and customer-preference trends.",
+      "Compared Linear Regression, Decision Tree and Random Forest models for predicting ratings. Code and all three reports are public on GitHub."
+    ],
+    tags: ["Python", "Pandas", "Scikit-Learn", "Matplotlib", "EDA", "Regression"]
+  },
+  {
     badge: "COMPLETED 26 FEB 2026 • 2-MONTH PROGRAMME",
     role: "Cyber Security Training & Internship",
     org: "Skill Ladders, in collaboration with Kshitij 2026 (IIT Kharagpur)",
@@ -56,18 +68,6 @@ const experiences = [
       "Minor project: a broken access control case study with a role-based access control (RBAC) fix. Written up in a 7-page report."
     ],
     tags: ["Phishing awareness", "Social engineering", "Access control (RBAC)", "Security reporting"]
-  },
-  {
-    badge: "INTERNSHIP • LEVELS 1 TO 3",
-    role: "Data Science Intern",
-    org: "Restaurant dataset analysis, reports and code on GitHub",
-    summary: "Three levels of tasks on a 9,551-row restaurant dataset, from cleaning and exploration to regression modelling, each written up as a report.",
-    highlights: [
-      "Cleaned the data (9 missing Cuisines values filled with \"Unknown\") and explored it by city, price range, table booking and online delivery.",
-      "Compared Linear Regression, Decision Tree and Random Forest models for predicting ratings.",
-      "Wrote three reports; the code and reports are public on GitHub."
-    ],
-    tags: ["Python", "Pandas", "Scikit-Learn", "Matplotlib", "Regression"]
   },
   {
     badge: "2025 — PRESENT • EDUCATION",
