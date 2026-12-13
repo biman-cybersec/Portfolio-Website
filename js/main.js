@@ -46,6 +46,19 @@ document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(e
 // 3. Experience Timeline Data & Switcher
 const experiences = [
   {
+    badge: "JUL – DEC 2026 • 3 × 8-WEEK PROGRAMMES",
+    virtual: true,
+    role: "EduSkills Virtual Internships",
+    org: "EduSkills (Google AI-ML run in collaboration with Google)",
+    summary: "Three 8-week virtual internships completed through EduSkills in 2026. There are no project repositories for these; the evidence is the certificates.",
+    highlights: [
+      "Google AI-ML (Oct – Dec 2026): neural networks with TensorFlow, convolutional networks, object detection and image classification with TensorFlow Lite, and a product image search app. Overall score 100%, Grade O, with a capstone project.",
+      "Ethical Hacking (certificate issued 2 Oct 2026): social engineering and human risk, malware, secure network basics, Kali Linux tools, basic web application vulnerability assessment and penetration testing, and a capstone project.",
+      "AI in Cyber Security (certificate issued 28 Jul 2026): machine learning and feature engineering for cyber data, deep learning, explainable AI, AI-powered intrusion detection, SIEM, SOAR and threat intelligence."
+    ],
+    tags: ["TensorFlow", "TensorFlow Lite", "Kali Linux", "Social engineering", "Explainable AI", "IDS / SIEM"]
+  },
+  {
     badge: "6 APR – 6 MAY 2026 • INTERNSHIP",
     virtual: true,
     role: "Data Science Intern",

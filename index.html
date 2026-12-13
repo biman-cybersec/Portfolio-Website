@@ -357,18 +357,29 @@
         <!-- Left Role Selector Tabs -->
         <div class="lg:col-span-5 space-y-3" id="experience-tabs">
           <button onclick="selectExperience(0)"
-            class="exp-tab w-full text-left bento-card p-5 border-accent/60 bg-accent/5 transition-all" data-index="0">
+            class="exp-tab w-full text-left bento-card p-5 transition-all border-accent/60 bg-accent/5" data-index="0">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-accent">APR – MAY 2026 • INTERNSHIP</span>
+              <span class="font-mono text-xs text-accent">JUL – DEC 2026 • 3 INTERNSHIPS</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-accent"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mt-1">EduSkills Virtual Internships</h3>
+            <p class="text-xs text-secondary-token mt-0.5">Google AI-ML • Ethical Hacking • AI in Cyber Security</p>
+            <div class="mt-2"><span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider bg-accent/15 text-accent border border-accent/40">VIRTUAL</span></div>
+          </button>
+
+          <button onclick="selectExperience(1)"
+            class="exp-tab w-full text-left bento-card p-5 transition-all" data-index="1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted-token">APR – MAY 2026 • INTERNSHIP</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted-token"></i>
             </div>
             <h3 class="font-bold text-base sm:text-lg mt-1">Data Science Intern</h3>
             <p class="text-xs text-secondary-token mt-0.5">Cognifyz Technologies</p>
             <div class="mt-2"><span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider bg-accent/15 text-accent border border-accent/40">VIRTUAL</span></div>
           </button>
 
-          <button onclick="selectExperience(1)" class="exp-tab w-full text-left bento-card p-5 transition-all"
-            data-index="1">
+          <button onclick="selectExperience(2)"
+            class="exp-tab w-full text-left bento-card p-5 transition-all" data-index="2">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-muted-token">COMPLETED FEB 2026 • INTERNSHIP</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted-token"></i>
@@ -378,8 +389,8 @@
             <div class="mt-2"><span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider bg-accent/15 text-accent border border-accent/40">VIRTUAL</span></div>
           </button>
 
-          <button onclick="selectExperience(2)" class="exp-tab w-full text-left bento-card p-5 transition-all"
-            data-index="2">
+          <button onclick="selectExperience(3)"
+            class="exp-tab w-full text-left bento-card p-5 transition-all" data-index="3">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-muted-token">2025 — PRESENT • EDUCATION</span>
               <i data-lucide="chevron-right" class="w-4 h-4 text-muted-token"></i>
@@ -693,6 +704,8 @@
               <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">PyTorch</span>
               <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">OpenCV</span>
               <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">Neural networks</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">TensorFlow Lite</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">Image classification</span>
               <span class="px-2 py-1 rounded-md bg-chip text-secondary-token border border-dashed border-hairline">NLP</span>
             </div>
           </div>
@@ -802,6 +815,23 @@
             <p class="text-sm text-secondary-token leading-relaxed">Two certificates for a 2-month training and internship programme offered by Skill Ladders in collaboration with Kshitij, the annual techno-management fest of IIT Kharagpur. They cover completion of all required modules and projects, and internship completion with project work.</p>
           </div>
           <!-- To let visitors verify these, add a link here once you have a public certificate or verification URL:
+               <a href="YOUR_CERTIFICATE_LINK" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-accent hover:underline">View certificate</a> -->
+        </div>
+
+        <div class="bento-card p-6 md:col-span-2 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent"></i>
+              <span class="font-mono text-xs text-muted-token flex items-center gap-2">EDUSKILLS • 2026 <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider bg-accent/15 text-accent border border-accent/40">VIRTUAL</span></span>
+            </div>
+            <h4 class="font-bold text-base">Three 8-week virtual internships</h4>
+            <ul class="space-y-2 text-sm text-secondary-token leading-relaxed">
+              <li><strong>Google AI-ML</strong> (with Google), Oct – Dec 2026: TensorFlow, object detection and image classification with TensorFlow Lite. Overall score 100%, Grade O.</li>
+              <li><strong>Ethical Hacking</strong>, certificate issued 2 Oct 2026: social engineering, malware, Kali Linux tools, basic web application vulnerability assessment and penetration testing.</li>
+              <li><strong>AI in Cyber Security</strong>, certificate issued 28 Jul 2026: machine learning for security, explainable AI, AI-driven intrusion detection, SIEM, SOAR and threat intelligence.</li>
+            </ul>
+          </div>
+          <!-- To let visitors verify these, add a public certificate link here:
                <a href="YOUR_CERTIFICATE_LINK" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-accent hover:underline">View certificate</a> -->
         </div>
 
@@ -988,9 +1018,8 @@
         <div class="space-y-2">
           <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Summary</h3>
           <p class="text-secondary-token leading-relaxed">
-            Computer Science &amp; Engineering undergraduate at GITA Autonomous College. Completed a virtual Data Science
-            internship at Cognifyz Technologies and a virtual Cyber Security training and internship (Skill Ladders × Kshitij
-            2026, IIT Kharagpur), with written reports and public code for each. Built a tested password strength checker and an offline
+            Computer Science &amp; Engineering undergraduate at GITA Autonomous College. Completed virtual internships in Data Science (Cognifyz Technologies), Cyber Security (Skill Ladders × Kshitij
+            2026, IIT Kharagpur) and, through EduSkills, Google AI-ML, Ethical Hacking and AI in Cyber Security. Built a tested password strength checker and an offline
             scientific calculator.
           </p>
         </div>
@@ -1016,6 +1045,7 @@
           <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Experience &amp; Key Projects
           </h3>
           <ul class="space-y-2.5 text-xs text-secondary-token list-disc pl-4">
+            <li><strong>EduSkills Virtual Internships (8 weeks each, 2026):</strong> Google AI-ML (Oct – Dec, Grade O, 100%), Ethical Hacking (certificate Oct) and AI in Cyber Security (certificate Jul).</li>
             <li><strong>Data Science Intern (Virtual), Cognifyz Technologies (6 Apr – 6 May 2026):</strong> Exploratory data
               analysis, visualisation and cleaning in Python on a 9,551-row restaurant dataset; compared Linear
               Regression, Decision Tree and Random Forest models; three written reports (Levels 1 to 3).</li>
