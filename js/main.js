@@ -300,4 +300,6 @@ updateCSSPreview();
   const n = document.querySelectorAll('#projects-grid .project-card').length;
   const btn = document.querySelector('[data-filter="all"]');
   if (btn) btn.textContent = 'All Systems (' + String(n).padStart(2, '0') + ')';
+  const stat = document.getElementById('stat-projects');   // "Projects Built" tile in the About section
+  if (stat) stat.textContent = String(n).padStart(2, '0');
 })();
