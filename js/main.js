@@ -94,7 +94,7 @@ const experiences = [
       "SciCalc: an offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser with WebAssembly.",
       "All projects have public code; see the Projects section for links."
     ],
-    tags: ["Python", "JavaScript", "Pytest", "Pyodide", "Git & GitHub"]
+    tags: ["Python", "JavaScript", "HTML", "CSS", "Java", "C", "Kali Linux", "Pytest", "Pyodide", "Git & GitHub"]
   }
 ];
 
