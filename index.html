@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biman Shil — Cybersecurity & AI/ML Engineer | Digital Resume</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind theme settings (must come right after the Tailwind CDN script) -->
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Site styles: tokens, themes, cards, buttons, print rules -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="antialiased selection:bg-accent/30 selection:text-accent">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-orb w-[520px] h-[520px] -top-36 -left-24" style="background: rgb(var(--accent-rgb));"></div>
+  <div class="ambient-orb w-[460px] h-[460px] top-[38%] -right-32"
+    style="background: rgb(var(--accent-secondary-rgb));"></div>
+  <div class="ambient-orb w-[400px] h-[400px] bottom-0 left-[25%]" style="background: rgb(var(--accent-rgb));"></div>
+
+  <!-- Subtle Architectural Grid -->
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+
+  <!-- ======================================================================
+       FLOATING GLASS NAVIGATION BAR
+       ====================================================================== -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 no-print">
+    <nav
+      class="max-w-6xl mx-auto bento-card !rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg">
+      <!-- Monogram & Name -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div
+          class="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm text-white shadow-md transition-transform group-hover:rotate-6"
+          style="background: linear-gradient(135deg, rgb(var(--accent-rgb)), rgb(var(--accent-secondary-rgb)));">
+          BS
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-sm sm:text-base tracking-tight leading-none editable-field"
+            data-key="brandName">Biman Shil</span>
+          <span class="font-mono text-[10px] text-muted-token tracking-wider uppercase mt-0.5">SecOps & AI/ML</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary-token">
+        <a href="#about" class="hover:text-accent transition-colors">Overview</a>
+        <a href="#experience" class="hover:text-accent transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-accent transition-colors">Capabilities</a>
+        <a href="#credentials" class="hover:text-accent transition-colors">Credentials</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openResumeModal()"
+          class="btn-glass px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-accent"></i>
+          <span class="hidden sm:inline">Digital Resume</span>
+          <span class="sm:hidden">CV</span>
+        </button>
+        <a href="#contact" class="btn-masterpiece px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <span>Hire / Connect</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======================================================================
+       MAIN EDITORIAL & BENTO PORTFOLIO CONTENT
+       ====================================================================== -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-28 space-y-24 sm:space-y-32">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-4 sm:pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Column: Editorial Headline & Magnetic CTAs -->
+        <div class="lg:col-span-8 space-y-6 reveal-up is-visible">
+          <!-- Terminal Status Pill -->
+          <div
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-surface/80 backdrop-blur-md">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+            </span>
+            <span class="font-mono text-xs text-secondary-token">
+              <span class="text-accent font-semibold">~/status:</span> Open to Security & AI/ML Engineering Roles
+            </span>
+          </div>
+
+          <!-- Editorial Display Headline -->
+          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.06]">
+            Architecting <span class="text-gradient-accent">resilient systems</span> &amp; intelligent defense.
+          </h1>
+
+          <p class="text-base sm:text-lg text-secondary-token max-w-2xl leading-relaxed">
+            I’m <strong>Biman Shil</strong>, a Computer Science Engineer at
+            <span class="underline decoration-accent/50 underline-offset-4">GITA Autonomous College</span> specializing
+            in
+            <strong>Cybersecurity, Offensive Threat Analysis, and Applied AI/ML</strong>. I build hardened software
+            architectures and predictive machine learning pipelines.
+          </p>
+
+          <!-- CTA Row -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" class="btn-masterpiece px-6 py-3.5 text-sm sm:text-base flex items-center gap-2.5">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+              <span>Explore Case Studies</span>
+            </a>
+            <button onclick="openResumeModal()"
+              class="btn-glass px-6 py-3.5 text-sm sm:text-base font-medium flex items-center gap-2.5">
+              <i data-lucide="download" class="w-4 h-4 text-accent"></i>
+              <span>Inspect &amp; Print Resume</span>
+            </button>
+            <button onclick="copyEmail()"
+              class="btn-glass px-4 py-3.5 text-sm font-mono text-secondary-token hover:text-accent flex items-center gap-2"
+              title="Copy Email Address">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span id="hero-email-text">biman.shil.techbuddy@gmail.com</span>
+            </button>
+          </div>
+
+          <!-- Quick Tech & Social Strip -->
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-muted-token">
+            <div class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent"></i>
+              <span>Bhubaneswar / Odisha, IN</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent"></i>
+              <span>Ethical Hacking &amp; Pentesting</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-accent"></i>
+              <span>Deep Learning &amp; SecOps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Interactive Security & Telemetry Profile Card -->
+        <div class="lg:col-span-4 reveal-up is-visible" style="transition-delay: 120ms;">
+          <div class="bento-card p-6 space-y-5">
+            <!-- Top Terminal Window Dots -->
+            <div class="flex items-center justify-between border-b border-hairline pb-3.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-muted-token">identity.manifest.json</span>
+            </div>
+
+            <!-- Geometric Monogram Avatar Badge -->
+            <div class="flex items-center gap-4">
+              <div
+                class="relative w-16 h-16 rounded-2xl flex items-center justify-center border border-accent/40 bg-accent/10 shrink-0">
+                <svg class="w-9 h-9 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.75">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span
+                  class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-canvas"></span>
+              </div>
+              <div>
+                <h2 class="font-bold text-lg leading-tight">Biman Shil</h2>
+                <p class="text-xs font-mono text-accent mt-0.5">B.Tech CSE • GITA Autonomous</p>
+                <p class="text-xs text-muted-token mt-1">Security Researcher &amp; ML Dev</p>
+              </div>
+            </div>
+
+            <!-- Live Simulated Telemetry Code Block -->
+            <div class="rounded-xl bg-code border border-hairline p-3.5 font-mono text-xs space-y-1.5 leading-relaxed">
+              <div class="flex justify-between">
+                <span class="text-muted-token">"focus_domains":</span>
+                <span class="text-accent">["CyberSec", "AI/ML"]</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted-token">"clearance_level":</span>
+                <span class="text-sky-400">"OWASP / NIST Ready"</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted-token">"hackathons_shipped":</span>
+                <span class="text-amber-400">6+ National Sprints</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted-token">"ui_craft_score":</span>
+                <span class="text-emerald-400">99.8% Masterpiece</span>
+              </div>
+            </div>
+
+            <!-- Social Links Row -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <a href="https://github.com/biman-cybersec" target="_blank" rel="noopener"
+                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono hover:text-accent">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/biman-shil" target="_blank" rel="noopener"
+                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono hover:text-accent">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                <span>LinkedIn</span>
+              </a>
+              <button onclick="toggleCustomizer()"
+                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono text-accent border-accent/30">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                <span>Style UI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BENTO-GRID OVERVIEW & CORE METRICS -->
+    <section id="about" class="space-y-8 reveal-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">01 // Executive Summary</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Engineering Philosophy &amp; Impact</h2>
+        </div>
+        <p class="text-sm text-secondary-token max-w-md">
+          Bridging offensive security rigor with machine intelligence to build software that is fast, intuitive, and
+          verifiable.
+        </p>
+      </div>
+
+      <!-- 12-Column Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Bento Card 1: Narrative Bio (7 Cols) -->
+        <div class="md:col-span-7 bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div
+              class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold">Security-First Software &amp; Intelligent Systems</h3>
+            <p class="text-sm sm:text-base text-secondary-token leading-relaxed">
+              Currently pursuing B.Tech in Computer Science &amp; Engineering at <strong>GITA Autonomous College,
+                Bhubaneswar</strong>. My work sits at the intersection of defensive cybersecurity, cryptographic entropy
+              auditing, and applied machine learning. Whether dissecting vulnerabilities during ethical hacking
+              internships or training anomaly-detection models under hackathon deadlines, I prioritize clean
+              architecture and zero-trust resilience.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span
+              class="px-3 py-1 rounded-lg text-xs font-mono bg-accent/10 text-accent border border-accent/20">Zero-Trust
+              Architecture</span>
+            <span
+              class="px-3 py-1 rounded-lg text-xs font-mono bg-chip text-secondary-token border border-hairline">Threat
+              Modeling</span>
+            <span
+              class="px-3 py-1 rounded-lg text-xs font-mono bg-chip text-secondary-token border border-hairline">Predictive
+              ML Pipelines</span>
+            <span
+              class="px-3 py-1 rounded-lg text-xs font-mono bg-chip text-secondary-token border border-hairline">Full-Stack
+              UI Craft</span>
+          </div>
+        </div>
+
+        <!-- Bento Card 2: Key Metrics 2x2 Subgrid (5 Cols) -->
+        <div class="md:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-muted-token uppercase">Projects Built</span>
+            <div class="my-3">
+              <span class="text-3xl sm:text-4xl font-extrabold text-gradient-accent">14+</span>
+            </div>
+            <span class="text-xs text-secondary-token">SecOps tools, ML classifiers &amp; web apps</span>
+          </div>
+
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-muted-token uppercase">Internships</span>
+            <div class="my-3">
+              <span class="text-3xl sm:text-4xl font-extrabold">03</span>
+            </div>
+            <span class="text-xs text-secondary-token">Ethical Hacking, AI/ML &amp; Python Dev</span>
+          </div>
+
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-muted-token uppercase">Hackathons</span>
+            <div class="my-3">
+              <span class="text-3xl sm:text-4xl font-extrabold">06</span>
+            </div>
+            <span class="text-xs text-secondary-token">Rapid 24–48hr prototype sprints</span>
+          </div>
+
+          <div class="bento-card p-5 flex flex-col justify-between">
+            <span class="font-mono text-xs text-muted-token uppercase">Core Focus</span>
+            <div class="my-3">
+              <span class="text-2xl sm:text-3xl font-extrabold text-accent">99.9%</span>
+            </div>
+            <span class="text-xs text-secondary-token">Clean code &amp; OWASP compliance</span>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Education Highlight (6 Cols) -->
+        <div class="md:col-span-6 bento-card p-6 flex items-start gap-4">
+          <div
+            class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent shrink-0 mt-0.5">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-base sm:text-lg">GITA Autonomous College</h4>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-accent/15 text-accent">2025 — 2029</span>
+            </div>
+            <p class="text-sm font-medium text-secondary-token">B.Tech in Computer Science &amp; Engineering</p>
+            <p class="text-xs text-muted-token leading-relaxed">
+              Relevant Coursework: Network Security &amp; Cryptography, Machine Learning, Operating Systems, Data
+              Structures &amp; Algorithms, Cloud Architecture.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Card 4: Hackathon & Leadership Highlight (6 Cols) -->
+        <div class="md:col-span-6 bento-card p-6 flex items-start gap-4">
+          <div
+            class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent shrink-0 mt-0.5">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-base sm:text-lg">National Hackathon Finalist &amp; Builder</h4>
+              <span
+                class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-chip text-secondary-token border border-hairline">SIH
+                &amp; Campus</span>
+            </div>
+            <p class="text-sm font-medium text-secondary-token">Rapid Threat Detection &amp; AI Prototyping</p>
+            <p class="text-xs text-muted-token leading-relaxed">
+              Led backend security and ML model integration across multiple 36-hour engineering hackathons, delivering
+              live threat-scoring dashboards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE EXPERIENCE & INTERNSHIP TIMELINE -->
+    <section id="experience" class="space-y-8 reveal-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">02 // Career Trajectory</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Experience &amp; Internships</h2>
+        </div>
+        <span class="font-mono text-xs text-muted-token">Click any role to inspect deliverables</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Role Selector Tabs -->
+        <div class="lg:col-span-5 space-y-3" id="experience-tabs">
+          <button onclick="selectExperience(0)"
+            class="exp-tab w-full text-left bento-card p-5 border-accent/60 bg-accent/5 transition-all" data-index="0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-accent">2025 • INTERNSHIP</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-accent"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mt-1">Cybersecurity &amp; Ethical Hacking Intern</h3>
+            <p class="text-xs text-secondary-token mt-0.5">Offensive Security &amp; Vulnerability Assessment</p>
+          </button>
+
+          <button onclick="selectExperience(1)" class="exp-tab w-full text-left bento-card p-5 transition-all"
+            data-index="1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted-token">2024 • INTERNSHIP</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted-token"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mt-1">AI &amp; Machine Learning Intern</h3>
+            <p class="text-xs text-secondary-token mt-0.5">Predictive Modeling &amp; Anomaly Detection</p>
+          </button>
+
+          <button onclick="selectExperience(2)" class="exp-tab w-full text-left bento-card p-5 transition-all"
+            data-index="2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted-token">2023 — PRESENT • SPRINT LEAD</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-muted-token"></i>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg mt-1">Hackathon Security &amp; Systems Architect</h3>
+            <p class="text-xs text-secondary-token mt-0.5">GITA Autonomous College &amp; Inter-College Arenas</p>
+          </button>
+        </div>
+
+        <!-- Right Role Detail Inspector -->
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 flex flex-col justify-between" id="experience-detail">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FILTERABLE FEATURED PROJECTS SHOWCASE -->
+    <section id="projects" class="space-y-8 reveal-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">03 // Selected Works</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Featured Engineering Projects</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="project-filters">
+          <button onclick="filterProjects('all')"
+            class="filter-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-accent text-white shadow-sm transition-all"
+            data-filter="all">
+            All Systems (04)
+          </button>
+          <button onclick="filterProjects('security')"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-mono text-secondary-token btn-glass transition-all"
+            data-filter="security">
+            Cybersecurity
+          </button>
+          <button onclick="filterProjects('ai')"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-mono text-secondary-token btn-glass transition-all"
+            data-filter="ai">
+            AI / ML
+          </button>
+          <button onclick="filterProjects('fullstack')"
+            class="filter-btn px-4 py-2 rounded-xl text-xs font-mono text-secondary-token btn-glass transition-all"
+            data-filter="fullstack">
+            Full-Stack UI
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================================
+  PROJECTS GRID (compact). Replace the whole old
+  <div class="grid ... id="projects-grid"> ... </div> with this block.
+  Each card: short summary + 3 key facts + tags + links.
+  Details live in the repos and reports, reached through the links.
+============================================================ -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="projects-grid">
+
+        <!-- 1. Password Strength Checker -->
+        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+          data-category="security">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">CYBERSECURITY</span>
+            </div>
+            <h3 class="text-lg font-bold">Password Strength Checker</h3>
+            <p class="text-sm text-secondary-token leading-relaxed line-clamp-3">
+              Scores passwords out of 6 and estimates crack time by spotting patterns (words, years, look-alike swaps).
+              Flags about 1,650 common passwords and checks breaches by sending only a 5-character hash prefix. Ships as
+              a CLI, a Flask API and an offline web app.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">81 tests</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">~1,650 common passwords</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">Breach check</span>
+            </div>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-hairline">
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
+              <span class="px-2 py-1 rounded-md bg-chip">Python</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Flask</span>
+              <span class="px-2 py-1 rounded-md bg-chip">JavaScript</span>
+              <span class="px-2 py-1 rounded-md bg-chip">PWA</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="https://psc-password-strength-checker.netlify.app" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>Live demo</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/biman-cybersec/Password-Strength-Checker" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. SciCalc -->
+        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+          data-category="fullstack">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">CSE ·
+                FULL-STACK</span>
+            </div>
+            <h3 class="text-lg font-bold">SciCalc: Offline Scientific Calculator</h3>
+            <p class="text-sm text-secondary-token leading-relaxed line-clamp-3">
+              A Casio-style scientific calculator with 1,250 functions and 266 constants. The Python engine runs in the
+              browser through Pyodide (WebAssembly), so after the first load it needs no server and no internet.
+              Includes symbolic maths, 2D and 3D graphing and a Learn mode.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">1,250 functions</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">266 constants</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">Offline PWA</span>
+            </div>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-hairline">
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
+              <span class="px-2 py-1 rounded-md bg-chip">Python</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Pyodide</span>
+              <span class="px-2 py-1 rounded-md bg-chip">JavaScript</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Web Workers</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="https://scicalc-scientific-calculator.netlify.app/" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>Live demo</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/biman-cybersec/SciCalc---Scientific-Calculator" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Restaurant ratings (Data Science) -->
+        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5" data-category="ai">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">AI
+                / ML · DATA SCIENCE</span>
+            </div>
+            <h3 class="text-lg font-bold">Restaurant Ratings Analysis &amp; Prediction</h3>
+            <p class="text-sm text-secondary-token leading-relaxed line-clamp-3">
+              Three-level data science internship project on 9,551 restaurants: cleaning, exploratory and geospatial
+              analysis, feature engineering, and regression models that predict ratings. Random Forest scored best, and
+              the analysis shows that vote count drives most of its accuracy.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">9,551 × 21 data</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">R² ≈ 0.94</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">3 models</span>
+            </div>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-hairline">
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
+              <span class="px-2 py-1 rounded-md bg-chip">Python</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Pandas</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Scikit-Learn</span>
+              <span class="px-2 py-1 rounded-md bg-chip">Matplotlib</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="https://github.com/biman-cybersec/Data-Science-Internship" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/biman-cybersec/Data-Science-Internship/tree/main/reports" target="_blank"
+                rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>Reports (L1–L3)</span><i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Phishing simulation + access control study -->
+        <article class="project-card bento-card p-5 sm:p-6 flex flex-col justify-between gap-5"
+          data-category="security">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div
+                class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="mail-warning" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">CYBERSECURITY</span>
+            </div>
+            <h3 class="text-lg font-bold">Phishing Awareness Simulation &amp; Access Control Study</h3>
+            <p class="text-sm text-secondary-token leading-relaxed line-clamp-3">
+              An ethical phishing simulation (email template, static fake login page, anonymous survey) run with
+              informed participants, plus a case study on broken access control in a student portal with a role-based
+              fix. Educational only; no credentials collected.
+            </p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">16 participants</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">2 reports</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">0 credentials stored</span>
+            </div>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-hairline">
+            <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
+              <span class="px-2 py-1 rounded-md bg-chip">Social Engineering</span>
+              <span class="px-2 py-1 rounded-md bg-chip">RBAC</span>
+              <span class="px-2 py-1 rounded-md bg-chip">HTML</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="https://github.com/biman-cybersec/Cyber-Security-Internship" target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/biman-cybersec/Cyber-Security-Internship/blob/main/major-project/Major_Project_Report.pdf"
+                target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>Major report</span><i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/biman-cybersec/Cyber-Security-Internship/blob/main/minor-project/Minor_Project_Report.pdf"
+                target="_blank" rel="noopener"
+                class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+                <span>Minor report</span><i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. TECHNICAL SKILLS MATRIX -->
+        <section id="skills" class="space-y-8 reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent">04 // Arsenal &amp; Stack</span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Technical Capabilities Matrix</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Domain 1: Cybersecurity -->
+            <div class="bento-card p-6 space-y-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">Cybersecurity &amp; SecOps</h3>
+                  <p class="text-xs text-muted-token">Offensive &amp; Defensive Tooling</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Web App Pentesting (OWASP Top 10)</span>
+                    <span class="text-accent">92%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 92%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Network Recon &amp; Packet Analysis</span>
+                    <span class="text-accent">88%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Cryptography &amp; Auth Hardening</span>
+                    <span class="text-accent">85%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Kali
+                  Linux</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Burp
+                  Suite</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Nmap</span>
+                <span
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Wireshark</span>
+                <span
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Metasploit</span>
+              </div>
+            </div>
+
+            <!-- Domain 2: AI / Machine Learning -->
+            <div class="bento-card p-6 space-y-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
+                  <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">AI &amp; Machine Learning</h3>
+                  <p class="text-xs text-muted-token">Modeling &amp; Data Intelligence</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Supervised &amp; Anomaly Detection</span>
+                    <span class="text-accent">90%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Feature Engineering &amp; EDA</span>
+                    <span class="text-accent">89%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 89%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Neural Networks &amp; NLP</span>
+                    <span class="text-accent">82%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 82%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Python</span>
+                <span
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Scikit-Learn</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">PyTorch</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Pandas /
+                  NumPy</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">OpenCV</span>
+              </div>
+            </div>
+
+            <!-- Domain 3: Software & UI Engineering -->
+            <div class="bento-card p-6 space-y-5">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
+                  <i data-lucide="code-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">Systems &amp; Interface Craft</h3>
+                  <p class="text-xs text-muted-token">Languages, APIs &amp; Design Systems</p>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Python, C/C++ &amp; Java</span>
+                    <span class="text-accent">91%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 91%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Modern UI/UX, CSS Architecture &amp; JS</span>
+                    <span class="text-accent">94%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 94%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span>Git, Linux Shell &amp; REST APIs</span>
+                    <span class="text-accent">89%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-chip rounded-full overflow-hidden">
+                    <div class="h-full bg-accent rounded-full" style="width: 89%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">HTML5 /
+                  CSS3</span>
+                <span
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Tailwind</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">JavaScript
+                  ES6+</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">FastAPI</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-chip border border-hairline">Docker</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. CERTIFICATIONS & ACHIEVEMENTS -->
+        <section id="credentials" class="space-y-8 reveal-up">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent">05 // Verified Milestones</span>
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Certifications &amp; Honors</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bento-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <i data-lucide="award" class="w-5 h-5 text-accent"></i>
+                <span class="font-mono text-[11px] text-muted-token">VERIFIED</span>
+              </div>
+              <h4 class="font-bold text-sm">Ethical Hacking &amp; Penetration Testing</h4>
+              <p class="text-xs text-secondary-token">Hands-on vulnerability assessment, network enumeration, and web
+                security auditing.</p>
+            </div>
+
+            <div class="bento-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <i data-lucide="award" class="w-5 h-5 text-accent"></i>
+                <span class="font-mono text-[11px] text-muted-token">VERIFIED</span>
+              </div>
+              <h4 class="font-bold text-sm">Machine Learning &amp; AI Foundations</h4>
+              <p class="text-xs text-secondary-token">Supervised algorithms, feature scaling, model evaluation, and
+                Python
+                ML deployment.</p>
+            </div>
+
+            <div class="bento-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <i data-lucide="flame" class="w-5 h-5 text-accent"></i>
+                <span class="font-mono text-[11px] text-muted-token">HACKATHON</span>
+              </div>
+              <h4 class="font-bold text-sm">Inter-College Hackathon Builder</h4>
+              <p class="text-xs text-secondary-token">Engineered functional AI-driven security prototypes under
+                intensive
+                36-hour sprints.</p>
+            </div>
+
+            <div class="bento-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <i data-lucide="terminal-square" class="w-5 h-5 text-accent"></i>
+                <span class="font-mono text-[11px] text-muted-token">CTF &amp; LABS</span>
+              </div>
+              <h4 class="font-bold text-sm">Capture The Flag (CTF) Practitioner</h4>
+              <p class="text-xs text-secondary-token">Active problem solver in cryptography, reverse engineering, and
+                Linux
+                privilege escalation.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. CONTACT & CALL TO ACTION BANNER -->
+        <section id="contact" class="reveal-up">
+          <div class="bento-card p-8 sm:p-12 relative overflow-hidden">
+            <div class="max-w-2xl space-y-5 relative z-10">
+              <span class="font-mono text-xs uppercase tracking-widest text-accent">06 // Initiate Handshake</span>
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                Let’s engineer something <span class="text-gradient-accent">secure &amp; unforgettable.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-secondary-token leading-relaxed">
+                Available for Cybersecurity internships, AI/ML engineering roles, and collaborative research projects.
+                Drop
+                a message or inspect my printable digital resume.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="openResumeModal()"
+                  class="btn-masterpiece px-6 py-3.5 text-sm font-semibold flex items-center gap-2">
+                  <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                  <span>Open Full Digital Resume</span>
+                </button>
+                <button onclick="copyEmail()" class="btn-glass px-5 py-3.5 text-sm font-mono flex items-center gap-2">
+                  <i data-lucide="mail" class="w-4 h-4 text-accent"></i>
+                  <span>biman.shil.techbuddy@gmail.com</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="relative z-10 border-t border-hairline py-8 px-4 sm:px-6 text-xs text-muted-token no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-mono">
+        © 2026 <span class="text-secondary-token font-semibold">Biman Shil</span> • Crafted with Masterpiece UI Tokens
+      </div>
+      <div class="flex items-center gap-5 font-mono">
+        <button onclick="toggleCustomizer()" class="hover:text-accent transition-colors">Customize Theme &amp;
+          CSS</button>
+        <button onclick="openResumeModal()" class="hover:text-accent transition-colors">Print CV</button>
+        <a href="#top" class="hover:text-accent transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING UI / CSS MASTERPIECE CUSTOMIZER STUDIO (TOGGLEABLE PILL)
+       ====================================================================== -->
+  <div class="fixed bottom-5 right-5 z-50 no-print flex flex-col items-end gap-3">
+    <!-- Expandable Customizer Drawer -->
+    <div id="customizer-panel"
+      class="hidden w-[330px] sm:w-[370px] bento-card !rounded-2xl p-5 shadow-2xl border-accent/40 space-y-5">
+      <div class="flex items-center justify-between border-b border-hairline pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="palette" class="w-4 h-4 text-accent"></i>
+          <h3 class="font-bold text-sm">UI / CSS Masterpiece Studio</h3>
+        </div>
+        <button onclick="toggleCustomizer()" class="p-1 rounded-lg hover:bg-white/10 text-muted-token hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Theme Palette Switcher -->
+      <div class="space-y-2">
+        <label class="font-mono text-[11px] uppercase tracking-wider text-muted-token">1. Aesthetic Palette</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="setTheme('emerald')"
+            class="theme-chip px-3 py-2 rounded-xl border border-hairline text-xs font-medium flex items-center gap-2 hover:border-emerald-400"
+            data-theme-btn="emerald">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span>Emerald Cyber</span>
+          </button>
+          <button onclick="setTheme('indigo')"
+            class="theme-chip px-3 py-2 rounded-xl border border-hairline text-xs font-medium flex items-center gap-2 hover:border-indigo-400"
+            data-theme-btn="indigo">
+            <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+            <span>Electric Indigo</span>
+          </button>
+          <button onclick="setTheme('amber')"
+            class="theme-chip px-3 py-2 rounded-xl border border-hairline text-xs font-medium flex items-center gap-2 hover:border-amber-400"
+            data-theme-btn="amber">
+            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+            <span>Amber Executive</span>
+          </button>
+          <button onclick="setTheme('light')"
+            class="theme-chip px-3 py-2 rounded-xl border border-hairline text-xs font-medium flex items-center gap-2 hover:border-blue-500"
+            data-theme-btn="light">
+            <span class="w-3 h-3 rounded-full bg-slate-200 border border-slate-400"></span>
+            <span>Editorial Light</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Border Radius & Glass Blur Sliders -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <div class="flex justify-between font-mono text-[11px] text-muted-token">
+            <span>Radius</span>
+            <span id="radius-val">20px</span>
+          </div>
+          <input type="range" min="4" max="32" value="20" oninput="updateRadius(this.value)"
+            class="w-full accent-emerald-500 cursor-pointer" />
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between font-mono text-[11px] text-muted-token">
+            <span>Glass Blur</span>
+            <span id="blur-val">18px</span>
+          </div>
+          <input type="range" min="0" max="32" value="18" oninput="updateBlur(this.value)"
+            class="w-full accent-emerald-500 cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- Live CSS Inspector & Copy -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="font-mono text-[11px] uppercase tracking-wider text-muted-token">2. Live CSS Tokens</label>
+          <button onclick="copyGeneratedCSS()"
+            class="text-[11px] font-mono text-accent hover:underline flex items-center gap-1">
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copy CSS</span>
+          </button>
+        </div>
+        <pre id="css-code-preview"
+          class="p-3 rounded-xl bg-code border border-hairline font-mono text-[10px] text-emerald-300 overflow-x-auto max-h-32 leading-relaxed"></pre>
+      </div>
+    </div>
+
+    <!-- Floating Pill Toggle Button -->
+    <button onclick="toggleCustomizer()"
+      class="btn-masterpiece !rounded-full px-4 py-3 flex items-center gap-2.5 shadow-2xl">
+      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+      <span class="text-xs font-mono font-semibold">UI &amp; CSS Studio</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       DIGITAL RESUME / CV INSPECTOR & PRINT MODAL
+       ====================================================================== -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="bento-card max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 space-y-6 relative shadow-2xl">
+      <div class="flex items-center justify-between border-b border-hairline pb-4 no-print">
+        <div class="flex items-center gap-2 font-mono text-xs text-accent">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>CURRICULUM VITAE // BIMAN SHIL</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="btn-masterpiece px-4 py-2 text-xs flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button onclick="closeResumeModal()" class="btn-glass p-2 rounded-xl">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Editorial Resume Sheet -->
+      <div id="resume-sheet" class="space-y-6 text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-5">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">BIMAN SHIL</h2>
+            <p class="text-accent font-mono text-xs mt-1">Cybersecurity Researcher • AI/ML Engineer • Software Developer
+            </p>
+          </div>
+          <div class="font-mono text-xs text-secondary-token space-y-1 sm:text-right">
+            <div>Bhubaneswar, Odisha, India</div>
+            <div>biman.shil.techbuddy@gmail.com</div>
+            <div>https://github.com/biman-cybersec • https://linkedin.com/in/biman-shil</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Summary</h3>
+          <p class="text-secondary-token leading-relaxed">
+            Computer Science &amp; Engineering undergraduate at GITA Autonomous College with hands-on internship
+            experience in Ethical Hacking, Penetration Testing, and Applied Machine Learning. Proven ability to
+            architect cryptographic auditing utilities, ML-based network intrusion detectors, and high-craft user
+            interfaces.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Education</h3>
+            <div>
+              <div class="font-bold">GITA Autonomous College, Bhubaneswar</div>
+              <div class="text-xs text-secondary-token">B.Tech in Computer Science &amp; Engineering (2025–2029)</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Core Stack</h3>
+            <div class="text-xs text-secondary-token leading-relaxed">
+              Python, C/C++, JavaScript, Scikit-Learn, PyTorch, Kali Linux, Burp Suite, Wireshark, OWASP Top 10,
+              Tailwind CSS, Git.
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Experience &amp; Key Projects
+          </h3>
+          <ul class="space-y-2.5 text-xs text-secondary-token list-disc pl-4">
+            <li><strong class="text-white dark:text-inherit">Cybersecurity &amp; Ethical Hacking Intern:</strong>
+              Conducted web application vulnerability assessments, SQLi/XSS remediation audits, and network
+              reconnaissance labs.</li>
+            <li><strong class="text-white dark:text-inherit">AI &amp; Machine Learning Intern:</strong> Built supervised
+              classification and anomaly-detection pipelines with feature engineering and model optimization.</li>
+            <li><strong class="text-white dark:text-inherit">Cryptographic Password Strength &amp; Entropy
+                Auditor:</strong> Engineered a real-time Shannon entropy &amp; brute-force estimation analyzer aligned
+              with NIST guidelines.</li>
+            <li><strong class="text-white dark:text-inherit">Neural IDS Packet Sentinel:</strong> Trained ensemble ML
+              models to detect malicious network flow anomalies in real time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LIVE INTERACTIVE PROJECT DEMO MODAL (PASSWORD ENTROPY AUDITOR)
+       ====================================================================== -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="bento-card max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-hairline pb-3.5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i>
+          <h3 class="font-bold text-base">Live Password Entropy Auditor</h3>
+        </div>
+        <button onclick="closeDemoModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-muted-token">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-secondary-token">
+        Test Biman’s client-side cryptographic entropy engine. Zero data leaves your browser.
+      </p>
+
+      <div class="space-y-3">
+        <input type="text" id="entropy-input" oninput="analyzePassword(this.value)"
+          placeholder="Type a sample passphrase to audit..."
+          class="w-full px-4 py-3 rounded-xl bg-code border border-hairline focus:border-accent focus:outline-none font-mono text-sm" />
+
+        <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+          <div id="entropy-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3 rounded-xl bg-code border border-hairline">
+            <div class="text-muted-token text-[10px]">SHANNON ENTROPY</div>
+            <div id="entropy-bits" class="text-base font-bold text-accent mt-0.5">0.0 bits</div>
+          </div>
+          <div class="p-3 rounded-xl bg-code border border-hairline">
+            <div class="text-muted-token text-[10px]">GPU CRACK ESTIMATE</div>
+            <div id="entropy-crack" class="text-base font-bold mt-0.5">Instant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bento-card border-accent/50 font-mono text-xs text-accent shadow-xl">
+    Copied to clipboard!
+  </div>
+
+  <!-- ======================================================================
+       INTERACTIVE LOGIC & MICRO-INTERACTIONS
+       ====================================================================== -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+/* ==========================================================================
+   styles.css : Biman Shil portfolio
+   Linked from index.html with <link rel="stylesheet" href="css/styles.css">
+
+   CONTENTS
+   1. Design tokens  (:root) and theme variants: Emerald, Indigo, Amber, Light
+   2. Theme-aware backgrounds for chips, inputs and code blocks (.bg-chip, .bg-code)
+   3. Base styling, grid overlay and ambient orbs
+   4. Bento card (glass card with mouse-tracking spotlight)
+   5. Typography helpers and buttons (.btn-masterpiece, secondary glass button)
+   6. Gradient text, scroll-reveal animations, custom scrollbar
+   7. Print / resume export styles (@media print)
+
+   Tip: change colours and fonts in section 1 only; everything else uses them.
+   ========================================================================== */
+
+/* ==========================================================================
+   MASTERPIECE UI / UX DESIGN SYSTEM & CSS TOKENS
+   Easily customizable via the floating UI Studio or by editing :root
+   ========================================================================== */
+:root {
+  /* Default Theme: Emerald Cyber (Dark) */
+  --bg-rgb: 7 10 15;
+  /* #070A0F Deep Obsidian */
+  --surface-rgb: 15 21 32;
+  /* #0F1520 Elevated Glass Surface */
+  --surface-hover-rgb: 22 31 46;
+  /* #161F2E Interactive Card Hover */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --accent-rgb: 16 185 129;
+  /* #10B981 Cyber Emerald */
+  --accent-secondary-rgb: 6 182 212;
+  /* #06B6D4 Cyan Glow */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(16, 185, 129, 0.38);
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --card-radius: 20px;
+  --glass-blur: 18px;
+}
+
+/* Theme Variant: Electric Indigo */
+[data-theme="indigo"] {
+  --bg-rgb: 8 9 18;
+  --surface-rgb: 17 19 36;
+  --surface-hover-rgb: 25 28 52;
+  --text-primary: #F8FAFC;
+  --text-secondary: #A5B4FC;
+  --text-muted: #6366F1;
+  --accent-rgb: 99 102 241;
+  /* #6366F1 Electric Indigo */
+  --accent-secondary-rgb: 168 85 247;
+  /* #A855F7 Violet */
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-glow: rgba(99, 102, 241, 0.42);
+}
+
+/* Theme Variant: Amber Gold Executive */
+[data-theme="amber"] {
+  --bg-rgb: 12 10 9;
+  --surface-rgb: 24 20 18;
+  --surface-hover-rgb: 34 28 25;
+  --text-primary: #FAFAF9;
+  --text-secondary: #D6D3D1;
+  --text-muted: #78716C;
+  --accent-rgb: 245 158 11;
+  /* #F59E0B Amber Gold */
+  --accent-secondary-rgb: 234 88 12;
+  /* #EA580C Warm Copper */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(245, 158, 11, 0.4);
+}
+
+/* Theme Variant: Minimalist Editorial Light */
+[data-theme="light"] {
+  --bg-rgb: 248 250 252;
+  --surface-rgb: 255 255 255;
+  --surface-hover-rgb: 241 245 249;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-rgb: 15 23 42;
+  /* #0F172A Crisp Ink */
+  --accent-secondary-rgb: 37 99 235;
+  /* #2563EB Royal Blue */
+  --border-hairline: rgba(15, 23, 42, 0.09);
+  --border-glow: rgba(37, 99, 235, 0.3);
+}
+
+/* Theme-aware backgrounds for chips, inputs and code blocks */
+:root {
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  --code-bg: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+  --chip-bg: rgba(15, 23, 42, 0.05);
+  --code-bg: rgba(15, 23, 42, 0.06);
+}
+
+.bg-chip {
+  background-color: var(--chip-bg);
+}
+
+.bg-code {
+  background-color: var(--code-bg);
+}
+
+/* Base Styling */
+body {
+  background-color: rgb(var(--bg-rgb));
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+  overflow-x: hidden;
+}
+
+/* Subtle Architectural Grid Pattern Overlay */
+.bg-grid-pattern {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 55%, transparent 100%);
+}
+
+/* Ambient Mesh Orbs */
+.ambient-orb {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  transition: background 0.6s ease;
+}
+
+/* Glassmorphic Bento Card with 1px Hairline Border & Mouse-Tracking Spotlight */
+.bento-card {
+  position: relative;
+  background: rgba(var(--surface-rgb), 0.72);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--card-radius);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+  overflow: hidden;
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(var(--accent-rgb), 0.45),
+      transparent 45%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bento-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(var(--accent-rgb), 0.08),
+      transparent 50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.45),
+    0 0 28px -8px rgba(var(--accent-rgb), 0.18);
+}
+
+.bento-card:hover::before,
+.bento-card:hover::after {
+  opacity: 1;
+}
+
+/* Typography Helpers */
+.text-secondary-token {
+  color: var(--text-secondary);
+}
+
+.text-muted-token {
+  color: var(--text-muted);
+}
+
+.border-hairline {
+  border-color: var(--border-hairline);
+}
+
+/* Glowing Primary Button */
+.btn-masterpiece {
+  position: relative;
+  background: rgb(var(--accent-rgb));
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px -6px rgba(var(--accent-rgb), 0.55);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .btn-masterpiece {
+  color: #ffffff;
+}
+
+.btn-masterpiece:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 14px 30px -6px rgba(var(--accent-rgb), 0.72);
+}
+
+.btn-masterpiece:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Secondary Glass Button */
+.btn-glass {
+  background: rgba(var(--surface-rgb), 0.7);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.btn-glass:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--surface-hover-rgb), 0.9);
+  transform: translateY(-2px);
+}
+
+/* Gradient Text Accent */
+.text-gradient-accent {
+  background: linear-gradient(135deg, rgb(var(--accent-rgb)) 0%, rgb(var(--accent-secondary-rgb)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scroll Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-rgb));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.6);
+}
+
+/* Print / Resume Export Styles */
+@media print {
+
+  /* Hide everything except the resume modal */
+  body>*:not(#resume-modal) {
+    display: none !important;
+  }
+
+  /* Make the modal a normal page, not a popup */
+  #resume-modal {
+    position: static !important;
+    display: block !important;
+    background: #fff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  #resume-modal>.bento-card {
+    max-height: none !important;
+    overflow: visible !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  /* Force readable black-on-white text */
+  #resume-sheet,
+  #resume-sheet * {
+    color: #0f172a !important;
+    background: transparent !important;
+  }
+
+  #resume-sheet .text-accent {
+    color: #047857 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+}
