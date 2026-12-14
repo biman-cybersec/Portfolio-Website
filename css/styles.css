@@ -422,3 +422,29 @@ body {
     animation: none !important;
   }
 }
+
+
+/* Project card preview images (2:1). Inline-safe: works even without Tailwind. */
+.project-shot {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: #fff;
+  aspect-ratio: 2 / 1;
+}
+.project-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.project-shot:hover img,
+.project-shot:focus-visible img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .project-shot img { transition: none; }
+  .project-shot:hover img { transform: none; }
+}
