@@ -168,12 +168,17 @@
             <!-- Geometric Monogram Avatar Badge -->
             <div class="flex items-center gap-4">
               <div
-                class="relative w-16 h-16 rounded-2xl flex items-center justify-center border border-accent/40 bg-accent/10 shrink-0">
+                class="relative flex items-center justify-center border border-accent/40 bg-accent/10 shrink-0"
+                style="width:5rem;height:5rem;border-radius:1rem;box-shadow:0 0 0 3px rgb(var(--accent-rgb) / 0.18), 0 8px 24px rgb(var(--glow-rgb) / 0.25);">
+                <!-- Fallback icon: shows only if the photo file is missing. -->
                 <svg class="w-9 h-9 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="1.75">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
+                <img src="assets/images/profile.jpg" alt="Portrait of Biman Shil" width="480" height="480"
+                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1rem;"
+                  onerror="this.remove()" />
                 <span
                   class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-canvas"></span>
               </div>
