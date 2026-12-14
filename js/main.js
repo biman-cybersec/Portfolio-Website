@@ -91,7 +91,7 @@ const experiences = [
     summary: "Undergraduate studies in CSE with a focus on cybersecurity and AI/ML, alongside self-directed projects published on GitHub.",
     highlights: [
       "Password Strength Checker: about 1,650 common passwords checked, breach lookup using k-anonymity, 81 automated tests.",
-      "SciCalc: an offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser with WebAssembly.",
+      "SciCalc: an offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser with WebAssembly, with 26,812 automated self-test checks.",
       "All projects have public code; see the Projects section for links."
     ],
     tags: ["Python", "JavaScript", "HTML", "CSS", "Java", "C", "Kali Linux", "Pytest", "Pyodide", "Git & GitHub"]
