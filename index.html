@@ -91,10 +91,11 @@
       </a>
 
       <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary-token">
+      <div class="hidden xl:flex items-center gap-7 text-sm font-medium text-secondary-token">
         <a href="#about" class="hover:text-accent transition-colors">Overview</a>
         <a href="#experience" class="hover:text-accent transition-colors">Experience</a>
         <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+        <a href="#writeups" class="hover:text-accent transition-colors">Write-ups</a>
         <a href="#skills" class="hover:text-accent transition-colors">Capabilities</a>
         <a href="#credentials" class="hover:text-accent transition-colors">Credentials</a>
       </div>
@@ -113,7 +114,7 @@
         </a>
         <!-- Mobile menu button (phones and small tablets only) -->
         <button id="menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false"
-          aria-controls="mobile-menu" class="md:hidden btn-glass p-2.5 rounded-xl">
+          aria-controls="mobile-menu" class="xl:hidden btn-glass p-2.5 rounded-xl">
           <span id="menu-icon-open"><i data-lucide="menu" class="w-4 h-4"></i></span>
           <span id="menu-icon-close" class="hidden"><i data-lucide="x" class="w-4 h-4"></i></span>
         </button>
@@ -121,10 +122,11 @@
     </nav>
 
     <!-- Mobile menu panel -->
-    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bento-card !rounded-2xl p-2 shadow-lg">
+    <div id="mobile-menu" class="hidden xl:hidden max-w-6xl mx-auto mt-2 bento-card !rounded-2xl p-2 shadow-lg">
       <a href="#about" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Overview</a>
       <a href="#experience" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Experience</a>
       <a href="#projects" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Projects</a>
+      <a href="#writeups" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Write-ups</a>
       <a href="#skills" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Capabilities</a>
       <a href="#credentials" class="block px-4 py-3 rounded-xl text-sm font-medium hover:text-accent">Credentials</a>
       <a href="#contact" class="block px-4 py-3 rounded-xl text-sm font-semibold text-accent">Hire / Connect</a>
@@ -692,10 +694,98 @@
     </section><!-- /#projects -->
 
     <!-- 5. TECHNICAL SKILLS MATRIX -->
+    <!-- ============================ WRITE-UPS ============================
+         To add another: copy one <details> card below, change the id, title, teaser and body. -->
+    <section id="writeups" class="space-y-8 reveal-up">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-accent">04 // Write-ups</span>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">What I Learned Building It</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        <details id="writeup-breach" class="writeup bento-card p-6">
+          <summary class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="lock-keyhole" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">CYBERSECURITY · PASSWORDS</span>
+            </div>
+            <h3 class="text-lg font-bold">Checking for breaches without sending your password</h3>
+            <p class="text-sm text-secondary-token leading-relaxed">A password can be checked against a breach database while it stays on your device. This is how the leak check in my Password Strength Checker works.</p>
+            <span class="writeup-toggle font-mono text-xs font-semibold text-accent flex items-center gap-1.5">
+              <span class="writeup-open-label">Read the write-up</span>
+              <span class="writeup-close-label">Close</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 writeup-chevron"></i>
+            </span>
+          </summary>
+          <div class="writeup-body text-sm text-secondary-token leading-relaxed">
+            <h4>The problem</h4>
+            <p>I wanted my Password Strength Checker to tell you whether a password has already appeared in a data breach. But sending a password to a website so it can be checked would defeat the purpose of a password tool.</p>
+            <h4>The idea: only send a small piece of the hash</h4>
+            <p>Have I Been Pwned offers a "range" lookup that works with k-anonymity. In my app, the browser does this:</p>
+            <ol>
+              <li>It turns the password into a SHA-1 hash on your own device, using the browser's built-in <code>crypto.subtle</code>.</li>
+              <li>It sends only the first 5 characters of that hash to the range service.</li>
+              <li>The service replies with the list of hash endings that start with those same 5 characters, each with the number of times it was seen in breaches.</li>
+              <li>The browser compares the rest of your hash against that list locally. A match shows the breach count; no match means the password is not in the known breaches.</li>
+            </ol>
+            <p>So the server only ever learns a short prefix shared by many different passwords. It never receives the password or the full hash.</p>
+            <h4>Choices and limits</h4>
+            <ul>
+              <li>SHA-1 is used because that is how the service indexes passwords, not because it is a good way to store them.</li>
+              <li>The leak check is the only feature that needs internet. The common-password list (about 1,650 entries) and the crack-time estimate work offline.</li>
+              <li>A password found in a breach scores 0 out of 6, however complex it looks.</li>
+              <li>"Not found" means "not in known breaches", not "safe".</li>
+            </ul>
+            <h4>What I took from it</h4>
+            <p>A tool that judges secrets should never need to see them. Privacy-friendly design can be only a few lines of code when you pick the right protocol.</p>
+            <p class="writeup-source font-mono text-xs"><a href="https://github.com/biman-cybersec/Password-Strength-Checker" target="_blank" rel="noopener">View the code on GitHub</a></p>
+          </div>
+        </details>
+        <details id="writeup-phishing" class="writeup bento-card p-6">
+          <summary class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
+                <i data-lucide="mail-warning" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-accent/10 text-accent border border-accent/20">CYBERSECURITY · PHISHING</span>
+            </div>
+            <h3 class="text-lg font-bold">What a 16-person phishing simulation showed</h3>
+            <p class="text-sm text-secondary-token leading-relaxed">Six of 16 participants clicked a fake verification email, and most said fear or urgency played a part. Here is what the survey showed, and what it cannot show.</p>
+            <span class="writeup-toggle font-mono text-xs font-semibold text-accent flex items-center gap-1.5">
+              <span class="writeup-open-label">Read the write-up</span>
+              <span class="writeup-close-label">Close</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 writeup-chevron"></i>
+            </span>
+          </summary>
+          <div class="writeup-body text-sm text-secondary-token leading-relaxed">
+            <h4>The setup</h4>
+            <p>For the major project of my Cyber Security internship, I ran an ethical phishing simulation. I wrote a fake "Urgent: Account Verification Required" email with an urgent subject line, a professional format and a button leading to a fake login page. The page was static, with no backend, and carried a disclaimer. No credentials were collected. 16 participants, all informed beforehand that it was an awareness exercise, then answered an anonymous Google Form.</p>
+            <h4>What the survey showed (16 responses)</h4>
+            <ul>
+              <li><strong>37.5%</strong> (6 people) said they clicked the verification link; 62.5% did not.</li>
+              <li>Asked what influenced their decision, 75% (12) said they suspected it was phishing, 56.3% (9) said fear of account suspension, 43.8% (7) said urgency in the message, 31.3% (5) said they ignored the email, and 12.5% (2) said trust in the email format.</li>
+            </ul>
+            <p>Participants could pick more than one answer, so these add up to more than 100%.</p>
+            <h4>What I took from it</h4>
+            <ul>
+              <li>Phishing works through urgency, fear and trust, not through technical tricks.</li>
+              <li>Even people with some technical awareness can be caught without regular practice.</li>
+              <li>User education matters as much as technical controls such as filters and multi-factor authentication.</li>
+            </ul>
+            <h4>What it cannot show</h4>
+            <p>The group was small, made up of classmates and friends, and everyone knew it was a simulation. So 37.5% is not a real-world click rate. It is a snapshot that shows which pressure tactics people say they notice.</p>
+            <p class="writeup-source font-mono text-xs"><a href="https://github.com/biman-cybersec/Cyber-Security-Internship/blob/main/major-project/Major_Project_Report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section id="skills" class="space-y-8 reveal-up">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-xs uppercase tracking-widest text-accent">04 // Arsenal &amp; Stack</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">05 // Arsenal &amp; Stack</span>
           <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Technical Capabilities</h2>
         </div>
         <p class="text-sm text-secondary-token max-w-md">
@@ -827,7 +917,7 @@
     <!-- 6. CERTIFICATIONS & ACHIEVEMENTS -->
     <section id="credentials" class="space-y-8 reveal-up">
       <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-accent">05 // Evidence</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-accent">06 // Evidence</span>
         <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Reports &amp; Credentials</h2>
       </div>
 
@@ -971,7 +1061,7 @@
     <section id="contact" class="reveal-up">
       <div class="bento-card p-8 sm:p-12 relative overflow-hidden">
         <div class="max-w-2xl space-y-5 relative z-10">
-          <span class="font-mono text-xs uppercase tracking-widest text-accent">06 // Initiate Handshake</span>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">07 // Initiate Handshake</span>
           <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
             Let’s build something <span class="text-gradient-accent">secure &amp; useful.</span>
           </h2>

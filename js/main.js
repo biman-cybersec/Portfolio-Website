@@ -331,7 +331,7 @@ document.addEventListener('click', (e) => {
   if (!menu || menu.classList.contains('hidden')) return;
   if (e.target.closest('#mobile-menu a') || !e.target.closest('header')) closeMobileMenu();
 });
-window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMobileMenu(); });
+window.addEventListener('resize', () => { if (window.innerWidth >= 1280) closeMobileMenu(); });
 
 // Click on the dark backdrop closes the resume
 document.getElementById('resume-modal').addEventListener('click', (e) => {
