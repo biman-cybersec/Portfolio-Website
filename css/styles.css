@@ -415,6 +415,53 @@ body {
     background: #fff !important;
   }
 
+  /* Fit on ONE A4 page with room to spare (different fonts or browsers can add a few lines).
+     Tighter text and spacing only apply while printing the resume. */
+  html.printing-resume #resume-sheet {
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+  }
+  html.printing-resume #resume-sheet > * + * {
+    margin-top: 16px !important;
+  }
+  html.printing-resume #resume-sheet .text-xs {
+    font-size: 8.6pt !important;
+    line-height: 1.35 !important;
+  }
+  html.printing-resume #resume-sheet .leading-relaxed {
+    line-height: 1.35 !important;
+  }
+  html.printing-resume #resume-sheet h2 {
+    font-size: 20pt !important;
+    line-height: 1.1 !important;
+  }
+  html.printing-resume #resume-sheet ul > li + li {
+    margin-top: 6px !important;
+  }
+  html.printing-resume #resume-sheet .space-y-3 > * + *,
+  html.printing-resume #resume-sheet .space-y-2 > * + * {
+    margin-top: 6px !important;
+  }
+  html.printing-resume #resume-sheet a {
+    text-decoration: none !important;
+  }
+  html.printing-resume #resume-sheet li {
+    break-inside: avoid;
+  }
+
+  /* Guards against a stray blank second page */
+  html.printing-resume,
+  html.printing-resume body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  html.printing-resume #resume-modal {
+    min-height: 0 !important;
+    height: auto !important;
+    inset: auto !important;
+  }
+
   /* No fades while printing: the snapshot would catch them half-way */
   html.printing-resume,
   html.printing-resume * {
