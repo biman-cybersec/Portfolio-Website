@@ -1095,7 +1095,12 @@
           <span>CURRICULUM VITAE // BIMAN SHIL</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="printResume()" class="btn-masterpiece px-4 py-2 text-xs flex items-center gap-1.5">
+          <a href="assets/Biman_Shil_Resume.pdf" download="Biman_Shil_Resume.pdf"
+            class="btn-masterpiece px-4 py-2 text-xs flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download PDF</span>
+          </a>
+          <button onclick="printResume()" class="btn-glass px-4 py-2 text-xs flex items-center gap-1.5 rounded-xl">
             <i data-lucide="printer" class="w-3.5 h-3.5"></i>
             <span>Print / Save PDF</span>
           </button>
@@ -1110,8 +1115,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-5">
           <div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">BIMAN SHIL</h2>
-            <p class="text-accent font-mono text-xs mt-1">B.Tech CSE Student • Cybersecurity • AI/ML
-            </p>
+            <p class="text-accent font-mono text-xs mt-1" style="white-space:nowrap">B.Tech CSE Student • Cybersecurity • AI/ML</p>
           </div>
           <div class="font-mono text-xs text-secondary-token space-y-1 sm:text-right">
             <div>Bhubaneswar, Odisha, India</div>
@@ -1147,20 +1151,30 @@
         </div>
 
         <div class="space-y-3">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Experience &amp; Key Projects
-          </h3>
+          <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Virtual Internships</h3>
           <ul class="space-y-2.5 text-xs text-secondary-token list-disc pl-4">
-            <li><strong>EduSkills Virtual Internships (8 weeks each, 2026):</strong> Google AI-ML (Oct – Dec, Grade O, 100%), Ethical Hacking (certificate Oct) and AI in Cyber Security (certificate Jul).</li>
-            <li><strong>Data Science Intern (Virtual), Cognifyz Technologies (6 Apr – 6 May 2026):</strong> Exploratory data
+            <li><strong>Data Science Intern, Cognifyz Technologies (6 Apr – 6 May 2026):</strong> Exploratory data
               analysis, visualisation and cleaning in Python on a 9,551-row restaurant dataset; compared Linear
               Regression, Decision Tree and Random Forest models; three written reports (Levels 1 to 3).</li>
-            <li><strong>Cyber Security Training &amp; Internship (Virtual), Skill Ladders × Kshitij 2026 (IIT Kharagpur), completed
-                26 Feb 2026:</strong> 2-month programme. Completed all required modules and projects, including an
+            <li><strong>Cyber Security Training &amp; Internship, Skill Ladders × Kshitij 2026, IIT Kharagpur (completed
+                26 Feb 2026):</strong> 2-month programme. Completed all required modules and projects, including an
               ethical phishing simulation (9-page report) and a broken access control case study (7-page report).</li>
-            <li><strong>Password Strength Checker:</strong> Checks passwords against about 1,650 common ones and
-              breach data using k-anonymity (only 5 characters of the SHA-1 hash leave the device); 81 automated tests.</li>
-            <li><strong>SciCalc:</strong> Offline scientific calculator with 1,250 functions and 266 constants, running
-              a Python engine in the browser via WebAssembly (Pyodide); 26,812 automated self-test checks.</li>
+            <li><strong>EduSkills Virtual Internships (8 weeks each, 2026):</strong> Google AI-ML (Oct – Dec, with
+              Google, Grade O, 100%), Ethical Hacking (certificate Oct) and AI in Cyber Security (certificate Jul).</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-bold">Projects</h3>
+          <ul class="space-y-2.5 text-xs text-secondary-token list-disc pl-4">
+            <li><strong>Password Strength Checker</strong> <span class="font-mono">(Python, Flask, JavaScript)</span>: Checks passwords against about 1,650 common ones and breach data using k-anonymity (only 5 characters of the SHA-1 hash leave the device); 81 automated tests.
+              <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Password-Strength-Checker" target="_blank" rel="noopener">github.com/biman-cybersec/Password-Strength-Checker</a></div></li>
+            <li><strong>SciCalc</strong> <span class="font-mono">(Python, Pyodide, JavaScript, PWA)</span>: Offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser via WebAssembly; 26,812 automated self-test checks.
+              <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/SciCalc---Scientific-Calculator" target="_blank" rel="noopener">github.com/biman-cybersec/SciCalc---Scientific-Calculator</a></div></li>
+            <li><strong>Restaurant Ratings Analysis &amp; Prediction</strong> <span class="font-mono">(Python, Pandas, Scikit-Learn)</span>: Cleaning, analysis and regression on 9,551 restaurants. Random Forest scored best; vote count drives most of its accuracy.
+              <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Data-Science-Internship" target="_blank" rel="noopener">github.com/biman-cybersec/Data-Science-Internship</a></div></li>
+            <li><strong>Phishing Awareness Simulation &amp; Access Control Study</strong> <span class="font-mono">(Social engineering, RBAC)</span>: Ethical simulation with 16 informed participants and no credentials stored, plus a broken access control case study with a role-based fix.
+              <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Cyber-Security-Internship" target="_blank" rel="noopener">github.com/biman-cybersec/Cyber-Security-Internship</a></div></li>
           </ul>
         </div>
       </div>
