@@ -9,8 +9,8 @@
    3. Experience timeline data and switcher   -> selectExperience()
    4. Filterable projects showcase            -> filterProjects(), glowProject()
    5. UI and CSS customizer studio            -> toggleCustomizer(), setTheme(), ...
-   6. Modals (resume, demo) and clipboard     -> openResumeModal(), copyEmail(), ...
-   7. Password entropy analyzer               -> analyzePassword()
+   6. Modals (resume) and clipboard           -> openResumeModal(), copyEmail(), ...
+   7. Mobile menu and keyboard (Esc, focus)   -> toggleMobileMenu()
    8. Start-up calls (icons, CSS preview, project count)
 
    Functions used by onclick="..." in index.html must stay at the top level
@@ -271,16 +271,30 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
 }
 
-// 6. Modals (Resume & Live Entropy Demo)
+// 6. Resume modal
+let lastFocusedBeforeModal = null;
 function openResumeModal() {
   const modal = document.getElementById('resume-modal');
+  closeMobileMenu();
+  lastFocusedBeforeModal = document.activeElement;
   modal.classList.remove('hidden');
   modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';            // stop the page scrolling behind the modal
+  const card = modal.querySelector('.modal-card');
+  card.setAttribute('tabindex', '-1');
+  card.focus({ preventScroll: true });                // keyboard focus starts inside the modal
 }
 function closeResumeModal() {
   const modal = document.getElementById('resume-modal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
+  document.body.style.overflow = '';
+  if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) lastFocusedBeforeModal.focus({ preventScroll: true });
+  lastFocusedBeforeModal = null;
+}
+function isResumeOpen() {
+  const modal = document.getElementById('resume-modal');
+  return !!modal && !modal.classList.contains('hidden');
 }
 
 // Print / Save PDF: while the resume is open, print only the resume sheet.
@@ -295,57 +309,54 @@ window.addEventListener('beforeprint', () => {
 });
 window.addEventListener('afterprint', () => document.documentElement.classList.remove('printing-resume'));
 
-function openProjectDemo() {
-  const modal = document.getElementById('demo-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+// 7. Mobile menu and keyboard behaviour
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  setMobileMenu(menu.classList.contains('hidden'));
 }
-function closeDemoModal() {
-  const modal = document.getElementById('demo-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
+function closeMobileMenu() { setMobileMenu(false); }
+function setMobileMenu(open) {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('menu-btn');
+  if (!menu || !btn) return;
+  menu.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+  btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.getElementById('menu-icon-open').classList.toggle('hidden', open);
+  document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
 }
+// Close the menu after choosing a link, when tapping outside it, or when the screen gets wide.
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobile-menu');
+  if (!menu || menu.classList.contains('hidden')) return;
+  if (e.target.closest('#mobile-menu a') || !e.target.closest('header')) closeMobileMenu();
+});
+window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMobileMenu(); });
 
-// Interactive Password Entropy Analyzer Logic
-function analyzePassword(pwd) {
-  const bar = document.getElementById('entropy-bar');
-  const bitsEl = document.getElementById('entropy-bits');
-  const crackEl = document.getElementById('entropy-crack');
+// Click on the dark backdrop closes the resume
+document.getElementById('resume-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'resume-modal') closeResumeModal();
+});
 
-  if (!pwd) {
-    bar.style.width = '5%';
-    bar.className = 'h-full bg-rose-500 transition-all duration-300';
-    bitsEl.textContent = '0.0 bits';
-    crackEl.textContent = 'Instant';
+// Esc closes whatever is open; Tab stays inside the resume while it is open
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (isResumeOpen()) { closeResumeModal(); return; }
+    const menu = document.getElementById('mobile-menu');
+    if (menu && !menu.classList.contains('hidden')) { closeMobileMenu(); document.getElementById('menu-btn').focus(); return; }
+    const panel = document.getElementById('customizer-panel');
+    if (panel && !panel.classList.contains('hidden')) toggleCustomizer();
     return;
   }
-
-  let pool = 0;
-  if (/[a-z]/.test(pwd)) pool += 26;
-  if (/[A-Z]/.test(pwd)) pool += 26;
-  if (/[0-9]/.test(pwd)) pool += 10;
-  if (/[^a-zA-Z0-9]/.test(pwd)) pool += 32;
-
-  const entropy = pwd.length * Math.log2(pool || 1);
-  bitsEl.textContent = `${entropy.toFixed(1)} bits`;
-
-  const pct = Math.min(100, Math.round((entropy / 110) * 100));
-  bar.style.width = `${pct}%`;
-
-  if (entropy < 40) {
-    bar.className = 'h-full bg-rose-500 transition-all duration-300';
-    crackEl.textContent = '< 2 Seconds';
-  } else if (entropy < 65) {
-    bar.className = 'h-full bg-amber-500 transition-all duration-300';
-    crackEl.textContent = '~ 4 Days';
-  } else if (entropy < 85) {
-    bar.className = 'h-full bg-sky-400 transition-all duration-300';
-    crackEl.textContent = '~ 180 Years';
-  } else {
-    bar.className = 'h-full bg-emerald-400 transition-all duration-300';
-    crackEl.textContent = '10M+ Centuries';
+  if (e.key === 'Tab' && isResumeOpen()) {
+    const modal = document.getElementById('resume-modal');
+    const items = [...modal.querySelectorAll('a[href], button')].filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === modal.querySelector('.modal-card'))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-}
+});
 
 // Initialize CSS Preview on Load
 updateCSSPreview();
