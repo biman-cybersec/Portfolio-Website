@@ -691,6 +691,44 @@
         </article>
 
       </div><!-- /#projects-grid -->
+
+      <!-- ALSO ON GITHUB: smaller repositories, kept outside the featured grid (not counted in "All Systems").
+           To add another, copy the <article> below and change the name, text, chips and link. -->
+      <div id="more-repos" class="space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-muted-token">Also on GitHub</h3>
+          <a href="https://github.com/biman-cybersec" target="_blank" rel="noopener"
+            class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5">
+            <span>All repositories</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        <article class="bento-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4 min-w-0">
+            <div
+              class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent shrink-0">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-2 min-w-0">
+              <h4 class="font-bold text-base">Python CLI Smart Calculator</h4>
+              <p class="text-sm text-secondary-token leading-relaxed">
+                Command-line calculator covering arithmetic, averages and percentages, geometry (area, perimeter,
+                volume, surface area), trigonometry, temperature conversion, BMI and times tables. An early project:
+                I replaced unsafe <code class="font-mono text-xs">eval()</code> with validated number input and
+                added error handling.
+              </p>
+              <div class="flex flex-wrap gap-2 font-mono text-xs text-secondary-token">
+                <span class="px-2 py-1 rounded-md bg-chip">Python</span>
+                <span class="px-2 py-1 rounded-md bg-chip">CLI</span>
+                <span class="px-2 py-1 rounded-md bg-chip">Input validation</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://github.com/biman-cybersec/Python-CLI-Smart-Calculator" target="_blank" rel="noopener"
+            class="text-xs font-mono font-semibold text-accent hover:underline inline-flex items-center gap-1.5 shrink-0">
+            <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+          </a>
+        </article>
+      </div>
     </section><!-- /#projects -->
 
     <!-- 5. TECHNICAL SKILLS MATRIX -->
@@ -997,6 +1035,143 @@
              Only add what you can show. -->
       </div>
 
+      <!-- ONLINE COURSES. Coursera links are the public verification pages printed on each certificate.
+           To add a course: copy an <li>, edit the name, issuer, date and link. -->
+      <div class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-lg">Online courses</h3>
+            <p class="text-sm text-secondary-token mt-1">Completion certificates, mostly through Coursera, plus one ISRO course. These are courses, not internships or projects.</p>
+          </div>
+          <span class="font-mono text-xs text-muted-token">14 certificates</span>
+        </div>
+        <div class="md:columns-2 md:gap-x-10">
+          <div class="space-y-3 break-inside-avoid mb-7">
+            <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent"><i data-lucide="shield-check" class="w-4 h-4"></i>Cybersecurity</h4>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Introduction to Cybersecurity Essentials</p>
+                  <p class="text-xs text-muted-token mt-0.5">IBM • 18 Nov 2025</p>
+                  <a href="https://coursera.org/verify/WPH0ZECG5DTT" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug"><img src="assets/certificates/ibm-cybersecurity-tools-badge.png" alt="IBM Digital Credential badge for Introduction to Cybersecurity Tools and Cyberattacks" width="40" height="40" loading="lazy" class="w-10 h-10 shrink-0" />
+                <div class="min-w-0">
+                  <p class="font-semibold">Introduction to Cybersecurity Tools &amp; Cyberattacks</p>
+                  <p class="text-xs text-muted-token mt-0.5">IBM • 9 May 2026</p>
+                  <a href="https://coursera.org/verify/2YY7XZER82PR" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-3 break-inside-avoid mb-7">
+            <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent"><i data-lucide="brain-circuit" class="w-4 h-4"></i>AI &amp; Machine Learning</h4>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Foundations of AI and Machine Learning</p>
+                  <p class="text-xs text-muted-token mt-0.5">Microsoft • 27 Dec 2025</p>
+                  <a href="https://coursera.org/verify/UXOHH9SLV5VR" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">AI and Machine Learning Algorithms and Techniques</p>
+                  <p class="text-xs text-muted-token mt-0.5">Microsoft • 28 Dec 2025</p>
+                  <a href="https://coursera.org/verify/VB7FB9TAAH4C" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">AI/ML for Geodata Analysis</p>
+                  <p class="text-xs text-muted-token mt-0.5">ISRO, IIRS Dehradun • 19 – 23 Aug 2024 (7.5 hours)</p>
+                  <a href="assets/certificates/isro-aiml-geodata.jpg" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">View certificate</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-3 break-inside-avoid mb-7">
+            <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent"><i data-lucide="code-2" class="w-4 h-4"></i>Programming &amp; Computing</h4>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Programming Fundamentals</p>
+                  <p class="text-xs text-muted-token mt-0.5">Duke University • 7 Dec 2025</p>
+                  <a href="https://coursera.org/verify/SZC9M4OVKJRN" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Computer Hardware and Software</p>
+                  <p class="text-xs text-muted-token mt-0.5">University of California, Irvine • 4 Feb 2026</p>
+                  <a href="https://coursera.org/verify/A7KCMCKUJ3K3" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-3 break-inside-avoid mb-7">
+            <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent"><i data-lucide="lightbulb" class="w-4 h-4"></i>Critical Thinking</h4>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Critical Thinking &amp; Logic: Real-World Skills</p>
+                  <p class="text-xs text-muted-token mt-0.5">Deep Teaching Solutions • 9 May 2026</p>
+                  <a href="https://coursera.org/verify/LYV0ARDCHXHM" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Critical Thinking for Better Decisions in the ChatGPT Era</p>
+                  <p class="text-xs text-muted-token mt-0.5">Deep Teaching Solutions • 9 May 2026</p>
+                  <a href="https://coursera.org/verify/L0MXLVKXK5L8" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Think Critically: Deductive Reasoning and Mental Models</p>
+                  <p class="text-xs text-muted-token mt-0.5">Deep Teaching Solutions • 9 May 2026</p>
+                  <a href="https://coursera.org/verify/SX2BJIXEVJL1" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-3 break-inside-avoid mb-7">
+            <h4 class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent"><i data-lucide="layout-grid" class="w-4 h-4"></i>Workplace Tools</h4>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Introduction to Google Workspace with Gemini</p>
+                  <p class="text-xs text-muted-token mt-0.5">Google Cloud • 18 Nov 2025</p>
+                  <a href="https://coursera.org/verify/2J34CNTAG6JJ" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Get Started with Spreadsheet Applications: Excel</p>
+                  <p class="text-xs text-muted-token mt-0.5">SkillUp • 12 Nov 2025</p>
+                  <a href="https://coursera.org/verify/GL6XKZY0LM7B" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Get Started with Messaging &amp; Collaboration Apps: Teams/Zoom</p>
+                  <p class="text-xs text-muted-token mt-0.5">SkillUp • 14 Nov 2025</p>
+                  <a href="https://coursera.org/verify/3JYM86SC9R3R" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 text-sm leading-snug">
+                <div class="min-w-0">
+                  <p class="font-semibold">Getting Started with Microsoft PowerPoint (guided project)</p>
+                  <p class="text-xs text-muted-token mt-0.5">Coursera • 18 Nov 2025</p>
+                  <a href="https://coursera.org/verify/7W57XTHLEJ3B" target="_blank" rel="noopener" class="inline-block mt-1 text-xs font-mono font-semibold text-accent hover:underline">Verify on Coursera</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <!-- CERTIFICATE GALLERY. Images live in assets/certificates/. To add one: copy an <a> below,
            change the file name, alt text, title and caption. Personal ID numbers were covered before publishing. -->
       <div class="space-y-4">
@@ -1051,6 +1226,14 @@
             <div class="px-1 pb-1">
               <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Cyber Security course completion certificate</h4>
               <p class="text-xs font-mono text-muted-token mt-1">Skill Ladders × Kshitij 2026 • 26 Feb 2026</p>
+            </div>
+          </a>
+          <a href="assets/certificates/isro-aiml-geodata.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
+            <img src="assets/certificates/isro-aiml-geodata.jpg" alt="Certificate of participation for the AI/ML for Geodata Analysis online course, Indian Institute of Remote Sensing, ISRO" width="1500" height="1061" loading="lazy"
+              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
+            <div class="px-1 pb-1">
+              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">AI/ML for Geodata Analysis, certificate of participation</h4>
+              <p class="text-xs font-mono text-muted-token mt-1">ISRO, IIRS Dehradun • Aug 2024</p>
             </div>
           </a>
         </div>
