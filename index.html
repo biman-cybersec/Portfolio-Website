@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS -->
@@ -138,45 +138,56 @@
        ====================================================================== -->
   <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-28 space-y-24 sm:space-y-32">
 
-    <!-- 1. HERO SECTION -->
-    <section class="relative pt-4 sm:pt-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Column: Editorial Headline & Magnetic CTAs -->
-        <div class="lg:col-span-8 space-y-6 reveal-up is-visible">
-          <!-- Terminal Status Pill -->
-          <div
-            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-surface/80 backdrop-blur-md">
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
-            </span>
-            <span class="font-mono text-xs text-secondary-token">
-              <span class="text-accent font-semibold">~/status:</span> Open to Security & AI/ML Engineering Roles
-            </span>
+    <!-- 1. HERO SECTION
+         Elements with class "hero-in" fade up one after another on page load (the --i number is the order).
+         The big headline lines slide up from behind a mask (.hl / .hl-in).
+         Stats count up to their data-count value. All motion is switched off for visitors who ask for reduced motion. -->
+    <section class="hero relative pt-2 sm:pt-6" aria-labelledby="hero-title">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 items-center">
+
+        <!-- Left: name, tagline, intro, buttons -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-in" style="--i:0">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-surface/80 backdrop-blur-md">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+              </span>
+              <span class="font-mono text-xs text-secondary-token">
+                <span class="text-accent font-semibold">~/status:</span> Open to Security &amp; AI/ML Engineering Roles
+              </span>
+            </div>
           </div>
 
-          <!-- Editorial Display Headline -->
-          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.06]">
-            Building <span class="text-gradient-accent">secure software</span> &amp; learning from data.
+          <h1 id="hero-title" class="space-y-2">
+            <span class="hero-in block font-mono text-sm sm:text-base text-secondary-token" style="--i:1">Hi, I’m</span>
+            <span class="font-display hero-name block">
+              <span class="hl"><span class="hl-in" style="--i:2">Biman</span></span>
+              <span class="hl"><span class="hl-in text-gradient-accent" style="--i:3">Shil.</span></span>
+            </span>
+            <span class="hero-in block text-xl sm:text-2xl font-bold text-accent pt-2" style="--i:4">I build secure software &amp; learn from data.</span>
           </h1>
 
-          <p class="text-base sm:text-lg text-secondary-token max-w-2xl leading-relaxed">
-            I’m <strong>Biman Shil</strong>, a B.Tech Computer Science &amp; Engineering student at
+          <p class="hero-in font-mono text-xs sm:text-sm text-muted-token" style="--i:5">
+            B.Tech CSE student &bull; Cybersecurity &bull; AI/ML &bull; Bhubaneswar, India
+          </p>
+
+          <p class="hero-in text-base sm:text-lg text-secondary-token max-w-xl leading-relaxed" style="--i:6">
+            I’m a B.Tech Computer Science &amp; Engineering student at
             <span class="underline decoration-accent/50 underline-offset-4">GITA Autonomous College</span>, focused on
             <strong>Cybersecurity and AI/ML</strong>. I build small, tested tools and data projects, and publish the
             code and reports on GitHub.
           </p>
 
-          <!-- CTA Row -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <div class="hero-in flex flex-wrap items-center gap-3.5 pt-1" style="--i:7">
             <a href="#projects" class="btn-masterpiece px-6 py-3.5 text-sm sm:text-base flex items-center gap-2.5">
               <i data-lucide="terminal" class="w-4 h-4"></i>
-              <span>Explore Case Studies</span>
+              <span>View projects</span>
             </a>
             <button onclick="openResumeModal()"
               class="btn-glass px-6 py-3.5 text-sm sm:text-base font-medium flex items-center gap-2.5">
               <i data-lucide="download" class="w-4 h-4 text-accent"></i>
-              <span>Inspect &amp; Print Resume</span>
+              <span>Resume</span>
             </button>
             <button onclick="copyEmail()"
               class="btn-glass px-4 py-3.5 text-sm font-mono text-secondary-token hover:text-accent flex items-center gap-2 max-w-full"
@@ -186,105 +197,42 @@
             </button>
           </div>
 
-          <!-- Quick Tech & Social Strip -->
-          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-muted-token">
-            <div class="flex items-center gap-2">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent"></i>
-              <span>Bhubaneswar / Odisha, IN</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent"></i>
-              <span>Cyber Security training, 2026</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 text-accent"></i>
-              <span>Data Analysis &amp; ML</span>
-            </div>
+          <div class="hero-in flex flex-wrap items-center gap-2.5" style="--i:8">
+            <a href="https://github.com/biman-cybersec" target="_blank" rel="noopener"
+              class="btn-glass px-4 py-2.5 flex items-center gap-2 text-xs font-mono hover:text-accent">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i><span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/biman-shil" target="_blank" rel="noopener"
+              class="btn-glass px-4 py-2.5 flex items-center gap-2 text-xs font-mono hover:text-accent">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5"></i><span>LinkedIn</span>
+            </a>
+            <button onclick="toggleCustomizer()"
+              class="btn-glass px-4 py-2.5 flex items-center gap-2 text-xs font-mono text-accent border-accent/30">
+              <i data-lucide="sliders" class="w-3.5 h-3.5"></i><span>Style UI</span>
+            </button>
           </div>
         </div>
 
-        <!-- Right Column: Live Interactive Security & Telemetry Profile Card -->
-        <div class="lg:col-span-4 reveal-up is-visible" style="transition-delay: 120ms;">
-          <div class="bento-card p-6 space-y-5">
-            <!-- Top Terminal Window Dots -->
-            <div class="flex items-center justify-between border-b border-hairline pb-3.5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
-              <span class="font-mono text-[11px] text-muted-token">identity.manifest.json</span>
-            </div>
-
-            <!-- Geometric Monogram Avatar Badge -->
-            <div class="flex items-center gap-4">
-              <div
-                class="relative flex items-center justify-center border border-accent/40 bg-accent/10 shrink-0"
-                style="width:5rem;height:5rem;border-radius:1rem;box-shadow:0 0 0 3px rgb(var(--accent-rgb) / 0.18), 0 8px 24px rgb(var(--glow-rgb) / 0.25);">
-                <!-- Fallback icon: shows only if the photo file is missing. -->
-                <svg class="w-9 h-9 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.75">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                <img src="assets/images/profile.jpg" alt="Portrait of Biman Shil" width="480" height="480"
-                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1rem;"
-                  onerror="this.remove()" />
-                <span
-                  class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-canvas"></span>
-              </div>
-              <div>
-                <h2 class="font-bold text-lg leading-tight">Biman Shil</h2>
-                <p class="text-xs font-mono text-accent mt-0.5">B.Tech CSE • GITA Autonomous</p>
-                <p class="text-xs text-muted-token mt-1">Cybersecurity &amp; ML student</p>
-              </div>
-            </div>
-
-            <!-- Live Simulated Telemetry Code Block -->
-            <div class="rounded-xl bg-code border border-hairline p-3.5 font-mono text-xs space-y-1.5 leading-relaxed">
-              <div class="flex justify-between">
-                <span class="text-muted-token">"focus_domains":</span>
-                <span class="text-accent">["CyberSec", "AI/ML"]</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-muted-token">"certified":</span>
-                <span class="syn-blue">"Cyber Security, 2026"</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-muted-token">"reports_written":</span>
-                <span class="syn-amber">5</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-muted-token">"password_tests":</span>
-                <span class="syn-green">81 passing</span>
-              </div>
-            </div>
-
-            <!-- Social Links Row -->
-            <div class="grid grid-cols-3 gap-2 pt-1">
-              <a href="https://github.com/biman-cybersec" target="_blank" rel="noopener"
-                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono hover:text-accent">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/biman-shil" target="_blank" rel="noopener"
-                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono hover:text-accent">
-                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
-                <span>LinkedIn</span>
-              </a>
-              <button onclick="toggleCustomizer()"
-                class="btn-glass py-2.5 flex items-center justify-center gap-1.5 text-xs font-mono text-accent border-accent/30">
-                <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
-                <span>Style UI</span>
-              </button>
-            </div>
+        <!-- Right: portrait that fades into the page, with the stats beside it -->
+        <div class="lg:col-span-5">
+          <div class="hero-stage hero-in" style="--i:3">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <!-- Photo: assets/images/profile.jpg. If the file is missing the image is removed and only the glow shows. -->
+            <img class="hero-photo" src="assets/images/profile.jpg" alt="Portrait of Biman Shil" width="480" height="480"
+              onerror="this.remove()" />
+            <dl class="hero-stats">
+              <div><dd class="font-display hero-num" data-count="20" data-pad="2">20</dd><dt>Certificates</dt></div>
+              <div><dd class="font-display hero-num" data-count="5" data-pad="2">05</dd><dt>Virtual internships</dt></div>
+              <div><dd class="font-display hero-num" data-count="4" data-pad="2">04</dd><dt>Projects on GitHub</dt></div>
+              <div><dd class="font-display hero-num" data-count="5" data-pad="2">05</dd><dt>Reports written</dt></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2. BENTO-GRID OVERVIEW & CORE METRICS -->
-    <section id="about" class="space-y-8 reveal-up">
+    <section id="about" class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-accent">01 // Executive Summary</span>
@@ -400,7 +348,7 @@
     </section>
 
     <!-- 3. INTERACTIVE EXPERIENCE & INTERNSHIP TIMELINE -->
-    <section id="experience" class="space-y-8 reveal-up">
+    <section id="experience" class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-accent">02 // Career Trajectory</span>
@@ -464,7 +412,7 @@
     </section>
 
     <!-- 4. FILTERABLE FEATURED PROJECTS SHOWCASE -->
-    <section id="projects" class="space-y-8 reveal-up">
+    <section id="projects" class="space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-accent">03 // Selected Works</span>
@@ -734,7 +682,7 @@
     <!-- 5. TECHNICAL SKILLS MATRIX -->
     <!-- ============================ WRITE-UPS ============================
          To add another: copy one <details> card below, change the id, title, teaser and body. -->
-    <section id="writeups" class="space-y-8 reveal-up">
+    <section id="writeups" class="space-y-8">
       <div>
         <span class="font-mono text-xs uppercase tracking-widest text-accent">04 // Write-ups</span>
         <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">What I Learned Building It</h2>
@@ -820,7 +768,7 @@
       </div>
     </section>
 
-    <section id="skills" class="space-y-8 reveal-up">
+    <section id="skills" class="space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-accent">05 // Arsenal &amp; Stack</span>
@@ -953,7 +901,7 @@
     </section>
 
     <!-- 6. CERTIFICATIONS & ACHIEVEMENTS -->
-    <section id="credentials" class="space-y-8 reveal-up">
+    <section id="credentials" class="space-y-8">
       <div>
         <span class="font-mono text-xs uppercase tracking-widest text-accent">06 // Evidence</span>
         <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-1">Reports &amp; Credentials</h2>
@@ -1241,7 +1189,7 @@
     </section>
 
     <!-- 7. CONTACT & CALL TO ACTION BANNER -->
-    <section id="contact" class="reveal-up">
+    <section id="contact">
       <div class="bento-card p-8 sm:p-12 relative overflow-hidden">
         <div class="max-w-2xl space-y-5 relative z-10">
           <span class="font-mono text-xs uppercase tracking-widest text-accent">07 // Initiate Handshake</span>

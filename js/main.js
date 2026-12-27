@@ -43,6 +43,65 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
 
+// 2b. Card reveals: every card and section heading slides in as it scrolls into view.
+// Cards in the same row get a small delay each, so they arrive one after another.
+// Styles are in css/styles.css (.rv). Skipped when the visitor prefers reduced motion.
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  const tagged = [];
+  const tag = (el, left) => {
+    if (el.classList.contains('rv') || el.parentElement.closest('.rv')) return;   // only the outer card
+    el.classList.add('rv');
+    if (left) el.classList.add('rv-left');
+    tagged.push(el);
+  };
+  document.querySelectorAll('main > section:not(.hero)').forEach((sec) => {
+    const head = sec.firstElementChild;
+    if (head && !head.classList.contains('bento-card')) tag(head, true);
+    sec.querySelectorAll('.bento-card, .project-card, details.writeup').forEach((el) => tag(el, false));
+  });
+
+  // Stagger: position inside its parent, three steps, 90 ms apart
+  const seen = new Map();
+  tagged.forEach((el) => {
+    if (el.classList.contains('rv-left')) return;
+    const n = seen.get(el.parentElement) || 0;
+    seen.set(el.parentElement, n + 1);
+    el.style.setProperty('--d', `${(n % 3) * 90}ms`);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  tagged.forEach((el) => io.observe(el));
+  document.documentElement.classList.add('rv-on');
+})();
+
+// 2c. Hero stats count up from 0 (shows the final number straight away if motion is reduced)
+(function () {
+  const nodes = document.querySelectorAll('[data-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (el, v) => { el.textContent = String(v).padStart(+el.dataset.pad || 0, '0'); };
+  nodes.forEach((el) => {
+    const end = +el.dataset.count;
+    if (reduce) { fmt(el, end); return; }
+    fmt(el, 0);
+    setTimeout(() => {
+      const t0 = performance.now(), dur = 1100;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        fmt(el, Math.round(end * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 900);
+  });
+})();
+
 // 3. Experience Timeline Data & Switcher
 const experiences = [
   {
