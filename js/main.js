@@ -529,3 +529,166 @@ updateCSSPreview();
     try { render(data); } catch (e) { fail(); }
   })();
 })();
+
+// ============================================================================
+// Certificate folder: unzip animation + page-turn viewer.
+// TO ADD A CERTIFICATE: put the image (about 1500px wide .jpg) in assets/certificates/, then add one line to CERTS below.
+// "verify" is optional (a link where people can check the certificate online).
+// Also update the numbers in the About section and the Online courses card if you want them to match.
+// ============================================================================
+(function () {
+  const root = document.getElementById('cert-folder');
+  if (!root) return;
+  const V = 'https://coursera.org/verify/';
+  const CERTS = [
+    { file: 'eduskills-google-ai-ml.jpg', title: 'Google AI-ML virtual internship', issuer: 'EduSkills with Google', date: 'Oct – Dec 2026' },
+    { file: 'eduskills-ethical-hacking.jpg', title: 'Ethical Hacking virtual internship', issuer: 'EduSkills', date: 'Issued 2 Oct 2026' },
+    { file: 'eduskills-ai-in-cyber-security.jpg', title: 'AI in Cyber Security virtual internship', issuer: 'EduSkills', date: 'Issued 28 Jul 2026' },
+    { file: 'cognifyz-data-science-internship.jpg', title: 'Data Science internship', issuer: 'Cognifyz Technologies', date: '6 Apr – 6 May 2026' },
+    { file: 'skill-ladders-internship-completion.jpg', title: 'Cyber Security internship', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
+    { file: 'skill-ladders-course-completion.jpg', title: 'Cyber Security course completion', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
+    { file: 'isro-aiml-geodata.jpg', title: 'AI/ML for Geodata Analysis (participation)', issuer: 'ISRO, IIRS Dehradun', date: '19 – 23 Aug 2024' },
+    { file: 'ibm-cybersecurity-essentials.jpg', title: 'Introduction to Cybersecurity Essentials', issuer: 'IBM, on Coursera', date: '18 Nov 2025', verify: V + 'WPH0ZECG5DTT' },
+    { file: 'ibm-cybersecurity-tools-cyberattacks.jpg', title: 'Introduction to Cybersecurity Tools & Cyberattacks', issuer: 'IBM, on Coursera', date: '9 May 2026', verify: V + '2YY7XZER82PR' },
+    { file: 'microsoft-foundations-ai-ml.jpg', title: 'Foundations of AI and Machine Learning', issuer: 'Microsoft, on Coursera', date: '27 Dec 2025', verify: V + 'UXOHH9SLV5VR' },
+    { file: 'microsoft-ai-ml-algorithms.jpg', title: 'AI and Machine Learning Algorithms and Techniques', issuer: 'Microsoft, on Coursera', date: '28 Dec 2025', verify: V + 'VB7FB9TAAH4C' },
+    { file: 'duke-programming-fundamentals.jpg', title: 'Programming Fundamentals', issuer: 'Duke University, on Coursera', date: '7 Dec 2025', verify: V + 'SZC9M4OVKJRN' },
+    { file: 'uci-computer-hardware-software.jpg', title: 'Computer Hardware and Software', issuer: 'University of California, Irvine, on Coursera', date: '4 Feb 2026', verify: V + 'A7KCMCKUJ3K3' },
+    { file: 'critical-thinking-and-logic.jpg', title: 'Critical Thinking & Logic: Real-World Skills', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'LYV0ARDCHXHM' },
+    { file: 'critical-thinking-better-decisions.jpg', title: 'Critical Thinking for Better Decisions in the ChatGPT Era', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'L0MXLVKXK5L8' },
+    { file: 'think-critically-deductive-reasoning.jpg', title: 'Think Critically: Deductive Reasoning and Mental Models', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'SX2BJIXEVJL1' },
+    { file: 'google-workspace-with-gemini.jpg', title: 'Introduction to Google Workspace with Gemini', issuer: 'Google Cloud, on Coursera', date: '18 Nov 2025', verify: V + '2J34CNTAG6JJ' },
+    { file: 'skillup-spreadsheet-applications.jpg', title: 'Get Started with Spreadsheet Applications: Excel', issuer: 'SkillUp, on Coursera', date: '12 Nov 2025', verify: V + 'GL6XKZY0LM7B' },
+    { file: 'skillup-messaging-collaboration.jpg', title: 'Get Started with Messaging & Collaboration Apps', issuer: 'SkillUp, on Coursera', date: '14 Nov 2025', verify: V + '3JYM86SC9R3R' },
+    { file: 'coursera-project-powerpoint.jpg', title: 'Getting Started with Microsoft PowerPoint (guided project)', issuer: 'Coursera Project Network', date: '18 Nov 2025', verify: V + '7W57XTHLEJ3B' },
+  ];
+  const BASE = 'assets/certificates/';
+  const N = CERTS.length;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const folder = $('cf-folder'), cover = $('cf-cover'), inside = $('cf-inside'), stage = $('cf-stage');
+  const sheets = $('cf-sheets'), prevBtn = $('cf-prev'), nextBtn = $('cf-next');
+  const info = $('cf-info'), thumbs = $('cf-thumbs');
+  let index = 0, cur = null, isOpen = false, built = false, doneTimer = 0;
+
+  root.querySelectorAll('.cf-count').forEach((e) => { e.textContent = String(N); });
+
+  const makeSheet = (i) => {
+    const s = document.createElement('div');
+    s.className = 'sheet';
+    const im = new Image();
+    im.src = BASE + CERTS[i].file;
+    im.alt = `${CERTS[i].title}, ${CERTS[i].issuer}`;
+    im.decoding = 'async';
+    s.appendChild(im);
+    return s;
+  };
+
+  const preload = (i) => { if (i >= 0 && i < N) { const im = new Image(); im.src = BASE + CERTS[i].file; } };
+
+  const finish = () => {
+    sheets.querySelectorAll('.sheet').forEach((s) => { if (s !== cur) s.remove(); else s.classList.remove('in', 'out', 'under'); });
+  };
+
+  function update() {
+    const c = CERTS[index], pad = (n) => String(n).padStart(2, '0');
+    $('cf-counter').textContent = `${pad(index + 1)} / ${pad(N)}`;
+    $('cf-name').textContent = c.title;
+    $('cf-meta').textContent = `${c.issuer} • ${c.date}`;
+    const v = $('cf-verify');
+    if (c.verify) { v.href = c.verify; v.hidden = false; } else { v.hidden = true; }
+    $('cf-full').href = BASE + c.file;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === N - 1;
+    thumbs.querySelectorAll('button').forEach((b, i) => {
+      b.setAttribute('aria-current', i === index ? 'true' : 'false');
+      if (i === index) thumbs.scrollTo({ left: b.offsetLeft - thumbs.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    [index - 2, index - 1, index + 1, index + 2].forEach(preload);
+  }
+
+  function go(to) {
+    if (to < 0 || to >= N || (to === index && cur)) return;
+    finish();
+    const forward = to > index, old = cur, next = makeSheet(to);
+    index = to;
+    if (reduce || !old) {
+      if (old) old.remove();
+      sheets.appendChild(next); cur = next; update(); return;
+    }
+    if (forward) {            // the top page turns away and shows the next one underneath
+      next.classList.add('under'); sheets.appendChild(next); old.classList.add('out');
+      old.addEventListener('animationend', () => { old.remove(); next.classList.remove('under'); }, { once: true });
+    } else {                  // the earlier page turns back over the current one
+      old.classList.add('under'); next.classList.add('in'); sheets.appendChild(next);
+      next.addEventListener('animationend', () => { old.remove(); next.classList.remove('in'); }, { once: true });
+    }
+    cur = next; update();
+  }
+
+  function build() {
+    built = true;
+    CERTS.forEach((c, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Show certificate ${i + 1}: ${c.title}`);
+      const im = new Image();
+      im.src = BASE + c.file; im.alt = ''; im.loading = 'lazy'; im.width = 160; im.height = 112;
+      b.appendChild(im);
+      b.addEventListener('click', () => go(i));
+      li.appendChild(b); thumbs.appendChild(li);
+    });
+  }
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    clearTimeout(doneTimer);
+    if (!built) build();
+    if (!cur) { cur = makeSheet(index); sheets.appendChild(cur); }
+    inside.removeAttribute('inert');
+    info.hidden = false; thumbs.hidden = false;
+    cover.setAttribute('aria-expanded', 'true');
+    update();
+    folder.classList.add('is-open');
+    doneTimer = setTimeout(() => {
+      folder.classList.add('is-done');
+      stage.focus({ preventScroll: true });
+    }, reduce ? 0 : 1700);
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    clearTimeout(doneTimer);
+    inside.setAttribute('inert', '');
+    info.hidden = true; thumbs.hidden = true;
+    cover.setAttribute('aria-expanded', 'false');
+    folder.classList.remove('is-done', 'is-open');
+    setTimeout(() => cover.focus({ preventScroll: true }), reduce ? 0 : 1000);
+  }
+
+  cover.addEventListener('click', open);
+  $('cf-close').addEventListener('click', close);
+  prevBtn.addEventListener('click', () => go(index - 1));
+  nextBtn.addEventListener('click', () => go(index + 1));
+  root.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'ArrowRight') { go(index + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { go(index - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { go(0); e.preventDefault(); }
+    else if (e.key === 'End') { go(N - 1); e.preventDefault(); }
+    else if (e.key === 'Escape') { close(); }
+  });
+
+  // Swipe on touch screens
+  let x0 = null;
+  stage.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') x0 = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener('pointercancel', () => { x0 = null; });
+})();

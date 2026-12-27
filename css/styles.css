@@ -697,3 +697,133 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
 .gh-bar { display: flex; height: 0.6rem; border-radius: 999px; overflow: hidden; background: var(--chip-bg, rgb(148 163 184 / 0.15)); }
 .gh-bar > span { display: block; height: 100%; }
 .gh-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.4rem; }
+
+/* ==========================================================================
+   CERTIFICATE FOLDER
+   Closed: a zip folder (brown fabric panel, black leather, zip along the bottom, "CERTIFICATES" on the cover).
+   Click: the slider runs along the zip, the cover swings open, and each certificate is a page you turn.
+   Classes set by js/main.js on .folder:  is-open (opening/closing animation)  is-done (cover finished swinging).
+   ========================================================================== */
+.folder {
+  position: relative; width: 100%; max-width: 46rem; margin: 0 auto; aspect-ratio: 3 / 2;
+  perspective: 1800px; container-type: inline-size;
+}
+.folder-inside {
+  position: absolute; inset: 0; border-radius: 1.4rem; overflow: hidden;
+  background: radial-gradient(120% 120% at 30% 20%, #1c1d21, #0c0c0e);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.folder-inside::after { /* dotted zip edge */
+  content: ""; position: absolute; inset: 0.55rem; border: 2px dotted rgb(230 230 230 / 0.35);
+  border-radius: 1rem; pointer-events: none;
+}
+.cf-stage { position: absolute; inset: 0; outline-offset: -3px; touch-action: pan-y; }
+.cf-stage:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); border-radius: 1.4rem; }
+.cf-sheets { position: absolute; inset: 6% 9%; perspective: 1800px; }
+.sheet { position: absolute; inset: 0; z-index: 2; transform-origin: left center; backface-visibility: hidden; }
+.sheet img {
+  display: block; width: 100%; height: 100%; object-fit: contain; background: transparent;
+  filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.55));
+}
+.sheet.under { z-index: 1; }
+.sheet.out { z-index: 3; animation: pageOut 0.65s cubic-bezier(0.55, 0.05, 0.3, 1) forwards; }
+.sheet.in { z-index: 3; animation: pageIn 0.65s cubic-bezier(0.3, 0.05, 0.25, 1) forwards; }
+@keyframes pageOut { from { transform: rotateY(0); opacity: 1; } 70% { opacity: 1; } to { transform: rotateY(-105deg); opacity: 0; } }
+@keyframes pageIn  { from { transform: rotateY(-105deg); opacity: 0; } 30% { opacity: 1; } to { transform: rotateY(0); opacity: 1; } }
+
+.cf-nav {
+  position: absolute; top: 50%; z-index: 5; width: 2.5rem; height: 2.5rem; margin-top: -1.25rem; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: rgb(0 0 0 / 0.55); border: 1px solid rgb(255 255 255 / 0.2); backdrop-filter: blur(6px);
+  transition: background 0.2s, opacity 0.2s;
+}
+.cf-nav:hover:not(:disabled) { background: rgb(var(--accent-rgb) / 0.85); }
+.cf-nav:disabled { opacity: 0.3; cursor: default; }
+.cf-nav:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+.cf-prev { left: 0.5rem; }
+.cf-next { right: 0.5rem; }
+
+/* Cover */
+.folder-cover {
+  position: absolute; inset: 0; z-index: 10; display: block; width: 100%; padding: 0; text-align: left; cursor: pointer;
+  color: #efe3c8; border: 0; border-radius: 1.4rem; transform-origin: left center; backface-visibility: hidden;
+  background:
+    radial-gradient(90% 70% at 85% 15%, rgb(255 255 255 / 0.07), transparent 60%),
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 7px),
+    #141417;
+  box-shadow: 0 26px 60px -18px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  transition: transform 0.95s cubic-bezier(0.6, 0.05, 0.25, 1), box-shadow 0.3s;
+}
+.folder-cover:hover { box-shadow: 0 30px 70px -16px rgb(0 0 0 / 0.7), 0 0 0 2px rgb(var(--accent-rgb) / 0.55); }
+.folder-cover:focus-visible { outline: 3px solid rgb(var(--accent-rgb)); outline-offset: 4px; }
+.folder-cover::after { /* dotted zip teeth around the edge */
+  content: ""; position: absolute; inset: 0.55rem; border: 2px dotted rgb(235 235 235 / 0.7);
+  border-radius: 1rem; pointer-events: none;
+}
+.cover-panel {
+  position: absolute; left: 4.5%; top: 6.5%; bottom: 10%; right: 11%;
+  background:
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px) 0 0 / 3px 3px,
+    linear-gradient(140deg, #51302b, #35201d 70%, #2b1916);
+  clip-path: polygon(0 0, 80% 0, 100% 24%, 100% 100%, 0 100%);
+  border-radius: 0.5rem 0 0 0.9rem; box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.35);
+}
+.cover-title {
+  position: absolute; left: 9%; top: 13%; font-size: clamp(1.6rem, 9vw, 3.3rem); font-size: 8.2cqw;
+  line-height: 1; letter-spacing: 0.14em; color: #eadcc0;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.25), 0 -1px 0 rgb(0 0 0 / 0.55), 0 6px 14px rgb(0 0 0 / 0.45);
+}
+.cover-hint {
+  position: absolute; left: 9%; bottom: 19%; font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem; font-size: 2cqw; letter-spacing: 0.1em; text-transform: uppercase; color: #cdbb97;
+  animation: hintPulse 2.4s ease-in-out infinite;
+}
+@keyframes hintPulse { 50% { opacity: 0.45; } }
+
+/* Zip along the bottom: the slider starts at the left and runs to the right */
+.zip-track {
+  position: absolute; left: 4.2%; right: 4.2%; bottom: 3.6%; height: 0.9rem; border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #d9d9d9 0 3px, #2a2a2e 3px 6px); --zp: 0;
+}
+.zip-open {
+  position: absolute; left: 0; top: -2px; bottom: -2px; border-radius: 999px; background: #060607;
+  width: calc(var(--zp) * (100% - 2.4rem) + 1.2rem); transition: width 0.75s ease-in-out 0.85s;
+}
+.zip-pull {
+  position: absolute; top: -0.3rem; width: 2.4rem; height: 1.5rem; border-radius: 0.4rem;
+  left: calc(var(--zp) * (100% - 2.4rem));
+  background: linear-gradient(180deg, #f0f0f0, #8d8f95 55%, #cfd0d4); box-shadow: 0 3px 6px rgb(0 0 0 / 0.6);
+  transition: left 0.75s ease-in-out 0.85s;
+}
+.zip-pull::after { content: ""; position: absolute; left: 0.45rem; top: 0.45rem; width: 1.5rem; height: 0.45rem; border-radius: 99px; background: #3a3b40; }
+.folder.is-open .zip-track { --zp: 1; }
+.folder.is-open .zip-open, .folder.is-open .zip-pull { transition-delay: 0s; }
+.folder.is-open .folder-cover { transform: rotateY(-112deg); transition-delay: 0.7s; }
+.folder.is-open .cover-hint { animation: none; opacity: 0; }
+.folder.is-done .folder-cover { visibility: hidden; pointer-events: none; }
+/* closing: the cover swings back first, then the zip runs back to the left (delays above are for opening) */
+.folder:not(.is-open) .folder-cover { transition-delay: 0s; }
+
+.cf-info {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem;
+  max-width: 46rem; margin: 0 auto;
+}
+.cf-thumbs {
+  display: flex; gap: 0.6rem; max-width: 46rem; margin: 0 auto; padding: 0.25rem 0.25rem 0.6rem; list-style: none;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.cf-thumbs button {
+  display: block; width: 5.2rem; height: 3.7rem; padding: 0; border-radius: 0.5rem; overflow: hidden; flex-shrink: 0;
+  border: 2px solid transparent; background: #fff; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s;
+}
+.cf-thumbs button img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cf-thumbs button:hover, .cf-thumbs button:focus-visible { opacity: 1; }
+.cf-thumbs button[aria-current="true"] { opacity: 1; border-color: rgb(var(--accent-rgb)); }
+.cf-thumbs button:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-cover, .zip-open, .zip-pull { transition: none !important; }
+  .cover-hint { animation: none; }
+  .sheet.out, .sheet.in { animation: none; }
+}
+@media print { .cert-folder { display: none !important; } }

@@ -1224,71 +1224,59 @@
         </div>
       </div>
 
-      <!-- CERTIFICATE GALLERY. Images live in assets/certificates/. To add one: copy an <a> below,
-           change the file name, alt text, title and caption. Personal ID numbers were covered before publishing. -->
-      <div class="space-y-4">
+      <!-- CERTIFICATE FOLDER. Click the folder: the zip opens, the cover swings away and each certificate is a page.
+           The list of certificates (file, title, issuer, date, verify link) is the CERTS array in js/main.js.
+           Images are in assets/certificates/.
+           Personal ID numbers on some certificates were covered before publishing. -->
+      <div id="cert-folder" class="cert-folder space-y-5" aria-labelledby="cf-title">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <h3 class="font-bold text-lg">Certificates</h3>
-          <span class="font-mono text-xs text-muted-token">Click a certificate to open it full size</span>
+          <h3 id="cf-title" class="font-bold text-lg">Certificates</h3>
+          <span class="font-mono text-xs text-muted-token">Click the folder to unzip it, then turn the pages</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a href="assets/certificates/eduskills-google-ai-ml.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/eduskills-google-ai-ml.jpg" alt="Google AI-ML, internship completion letter from EduSkills in collaboration with Google" width="1241" height="1754" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Google AI-ML virtual internship completion letter</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">EduSkills with Google • Oct – Dec 2026</p>
+
+        <div class="folder" id="cf-folder">
+          <!-- Inside of the folder: the pages -->
+          <div class="folder-inside" id="cf-inside" inert>
+            <div class="cf-stage" id="cf-stage" tabindex="0" role="group" aria-roledescription="carousel"
+              aria-label="Certificates. Use the left and right arrow keys to turn pages.">
+              <div class="cf-sheets" id="cf-sheets"></div>
+              <button type="button" id="cf-prev" class="cf-nav cf-prev" aria-label="Previous certificate">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <button type="button" id="cf-next" class="cf-nav cf-next" aria-label="Next certificate">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
             </div>
-          </a>
-          <a href="assets/certificates/eduskills-ethical-hacking.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/eduskills-ethical-hacking.jpg" alt="Ethical Hacking internship certificate from EduSkills Academy" width="1500" height="1061" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Ethical Hacking internship certificate</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">EduSkills • issued 2 Oct 2026</p>
-            </div>
-          </a>
-          <a href="assets/certificates/eduskills-ai-in-cyber-security.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/eduskills-ai-in-cyber-security.jpg" alt="AI in Cyber Security internship certificate from EduSkills Academy" width="1500" height="1061" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">AI in Cyber Security internship certificate</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">EduSkills • issued 28 Jul 2026</p>
-            </div>
-          </a>
-          <a href="assets/certificates/cognifyz-data-science-internship.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/cognifyz-data-science-internship.jpg" alt="Data Science internship completion certificate from Cognifyz Technologies" width="620" height="802" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Data Science internship completion certificate</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">Cognifyz Technologies • 6 Apr – 6 May 2026</p>
-            </div>
-          </a>
-          <a href="assets/certificates/skill-ladders-internship-completion.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/skill-ladders-internship-completion.jpg" alt="Cyber Security internship completion certificate from Skill Ladders with Kshitij 2026, IIT Kharagpur" width="1280" height="904" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Cyber Security internship certificate</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">Skill Ladders × Kshitij 2026 • 26 Feb 2026</p>
-            </div>
-          </a>
-          <a href="assets/certificates/skill-ladders-course-completion.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/skill-ladders-course-completion.jpg" alt="Cyber Security course completion certificate from Skill Ladders with Kshitij 2026, IIT Kharagpur" width="1280" height="904" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">Cyber Security course completion certificate</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">Skill Ladders × Kshitij 2026 • 26 Feb 2026</p>
-            </div>
-          </a>
-          <a href="assets/certificates/isro-aiml-geodata.jpg" target="_blank" rel="noopener" class="bento-card p-3 flex flex-col gap-3 group">
-            <img src="assets/certificates/isro-aiml-geodata.jpg" alt="Certificate of participation for the AI/ML for Geodata Analysis online course, Indian Institute of Remote Sensing, ISRO" width="1500" height="1061" loading="lazy"
-              style="height:13rem;object-fit:cover;object-position:top" class="w-full rounded-lg border border-hairline bg-white" />
-            <div class="px-1 pb-1">
-              <h4 class="font-bold text-sm group-hover:text-accent transition-colors">AI/ML for Geodata Analysis, certificate of participation</h4>
-              <p class="text-xs font-mono text-muted-token mt-1">ISRO, IIRS Dehradun • Aug 2024</p>
-            </div>
-          </a>
+          </div>
+
+          <!-- Cover: brown fabric panel, black leather corner, zip along the bottom -->
+          <button type="button" id="cf-cover" class="folder-cover" aria-expanded="false" aria-controls="cf-stage"
+            aria-label="Certificates folder. Press to unzip and open it.">
+            <span class="cover-panel" aria-hidden="true"></span>
+            <span class="cover-title font-display" aria-hidden="true">Certificates</span>
+            <span class="cover-hint" aria-hidden="true"><span class="cf-count">20</span> certificates &bull; click to unzip</span>
+            <span class="zip-track" aria-hidden="true">
+              <span class="zip-open"></span>
+              <span class="zip-pull"></span>
+            </span>
+          </button>
         </div>
+
+        <div id="cf-info" class="cf-info" hidden>
+          <div class="min-w-0" aria-live="polite">
+            <p class="font-mono text-xs text-accent"><span id="cf-counter">01 / 20</span></p>
+            <h4 id="cf-name" class="font-bold text-base sm:text-lg leading-snug"></h4>
+            <p id="cf-meta" class="text-xs font-mono text-muted-token mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="cf-verify" href="#" target="_blank" rel="noopener" class="btn-glass px-3 py-2 text-xs font-mono text-accent" hidden>Verify online</a>
+            <a id="cf-full" href="#" target="_blank" rel="noopener" class="btn-glass px-3 py-2 text-xs font-mono">Open full size</a>
+            <button type="button" id="cf-close" class="btn-glass px-3 py-2 text-xs font-mono flex items-center gap-1.5">
+              <i data-lucide="folder-closed" class="w-3.5 h-3.5"></i><span>Zip it up</span>
+            </button>
+          </div>
+        </div>
+        <ul id="cf-thumbs" class="cf-thumbs" hidden aria-label="Jump to a certificate"></ul>
       </div>
     </section>
 
