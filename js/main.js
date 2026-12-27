@@ -428,3 +428,36 @@ updateCSSPreview();
   const stat = document.getElementById('stat-projects');   // "Projects Built" tile in the About section
   if (stat) stat.textContent = String(n).padStart(2, '0');
 })();
+
+
+// Tools strip: pause / play button
+(function () {
+  const strip = document.getElementById('ticker');
+  const btn = document.getElementById('ticker-toggle');
+  if (!strip || !btn) return;
+  btn.addEventListener('click', () => {
+    const paused = strip.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Play the scrolling tools list' : 'Pause the scrolling tools list');
+    btn.querySelector('.ticker-label').textContent = paused ? 'Play' : 'Pause';
+  });
+})();
+
+// Back-to-top button: shown after scrolling down one screen
+(function () {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  let ticking = false;
+  const update = () => {
+    btn.classList.toggle('is-shown', window.scrollY > Math.max(600, window.innerHeight * 0.8));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  update();
+})();

@@ -657,3 +657,41 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
 /* an open card should not stretch the card next to it */
 #projects-grid:has(.case[open]) { align-items: start; }
 @media (prefers-reduced-motion: reduce) { .case-chevron { transition: none; } }
+
+
+/* ==========================================================================
+   TOOLS STRIP (scrolling list with a pause button) AND BACK-TO-TOP BUTTON
+   ========================================================================== */
+.ticker { display: flex; align-items: center; gap: 1rem; }
+.ticker-mask {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track { display: flex; width: max-content; animation: tickerMove 38s linear infinite; }
+.ticker-list { display: flex; flex-shrink: 0; align-items: center; margin: 0; padding: 0; list-style: none; }
+.ticker-list li {
+  font-family: 'Anton', 'Impact', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em;
+  font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.4; white-space: nowrap; color: var(--text-primary);
+}
+.ticker-list li::after { content: "•"; margin: 0 1.1rem; color: rgb(var(--accent-rgb)); }
+.ticker-list li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--text-muted); }
+@keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker:hover .ticker-track, .ticker.is-paused .ticker-track { animation-play-state: paused; }
+.ticker-toggle .ticker-icon-play, .ticker.is-paused .ticker-icon-pause { display: none; }
+.ticker.is-paused .ticker-icon-play { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; width: auto; }
+  .ticker-mask { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .ticker-list { flex-wrap: wrap; flex-shrink: 1; }
+  .ticker-copy, .ticker-toggle { display: none !important; }
+}
+
+.back-to-top {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 40;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+.back-to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+@media print { .back-to-top, .ticker { display: none !important; } }

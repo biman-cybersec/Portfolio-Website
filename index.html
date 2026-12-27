@@ -231,6 +231,23 @@
       </div>
     </section>
 
+    <!-- TOOLS STRIP. Only tools used in the projects above. To change the list, edit BOTH <ul> blocks
+         (the second one is a copy that makes the loop seamless). The button pauses the scrolling. -->
+    <div id="ticker" class="ticker" role="region" aria-label="Tools I have used in my projects">
+      <div class="ticker-mask">
+        <div class="ticker-track">
+          <ul class="ticker-list"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>Flask</li><li>Pandas</li><li>Scikit-Learn</li><li>Matplotlib</li><li>Pytest</li><li>Pyodide</li><li>WebAssembly</li><li>PWA</li><li>Git &amp; GitHub</li></ul>
+          <ul class="ticker-list ticker-copy" aria-hidden="true"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>Flask</li><li>Pandas</li><li>Scikit-Learn</li><li>Matplotlib</li><li>Pytest</li><li>Pyodide</li><li>WebAssembly</li><li>PWA</li><li>Git &amp; GitHub</li></ul>
+        </div>
+      </div>
+      <button id="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause the scrolling tools list"
+        class="ticker-toggle btn-glass px-3 py-2 font-mono text-xs flex items-center gap-1.5">
+        <i data-lucide="pause" class="w-3.5 h-3.5 ticker-icon-pause"></i>
+        <i data-lucide="play" class="w-3.5 h-3.5 ticker-icon-play"></i>
+        <span class="ticker-label">Pause</span>
+      </button>
+    </div>
+
     <!-- 2. BENTO-GRID OVERVIEW & CORE METRICS -->
     <section id="about" class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -1487,6 +1504,12 @@
   </div>
 
   <!-- Toast Notification Pill -->
+  <!-- Back to top: appears after scrolling down. Sits bottom-left so it never covers the UI & CSS Studio button. -->
+  <button id="back-to-top" type="button" aria-label="Back to top"
+    class="back-to-top btn-glass w-11 h-11 flex items-center justify-center text-accent">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
   <div id="toast"
     class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bento-card border-accent/50 font-mono text-xs text-accent shadow-xl">
     Copied to clipboard!
