@@ -391,6 +391,12 @@ body {
     padding: 0 !important;
   }
 
+  /* No focus ring on the printed page (the dialog takes focus when it opens) */
+  html.printing-resume #resume-modal,
+  html.printing-resume #resume-modal * {
+    outline: none !important;
+  }
+
   /* Force readable black-on-white text */
   html.printing-resume #resume-sheet,
   html.printing-resume #resume-sheet * {
@@ -624,3 +630,30 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
   color: var(--text-primary);
 }
 @media (min-width: 640px) { .sec-title { max-width: 14ch; } }
+
+/* ==========================================================================
+   CASE STUDY inside a project card (<details class="case">)
+   Rows: Problem / Approach / Hardest problem or Key finding / Outcome.
+   ========================================================================== */
+.case { border-top: 1px solid var(--border-hairline, rgb(148 163 184 / 0.18)); padding-top: 0.75rem; }
+.case-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; cursor: pointer; list-style: none;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; font-weight: 600;
+  color: rgb(var(--accent-rgb));
+}
+.case-summary::-webkit-details-marker { display: none; }
+.case-summary:hover .case-open, .case-summary:hover .case-close { text-decoration: underline; }
+.case-summary:focus-visible { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 4px; border-radius: 6px; }
+.case-close, .case[open] .case-open { display: none; }
+.case[open] .case-close { display: inline; }
+.case-chevron { transition: transform 0.25s ease; }
+.case[open] .case-chevron { transform: rotate(180deg); }
+.case-body { margin: 0.9rem 0 0.25rem; display: grid; gap: 0.85rem; }
+.case-body dt {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgb(var(--accent-rgb)); margin-bottom: 0.2rem;
+}
+.case-body dd { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--text-secondary); }
+/* an open card should not stretch the card next to it */
+#projects-grid:has(.case[open]) { align-items: start; }
+@media (prefers-reduced-motion: reduce) { .case-chevron { transition: none; } }

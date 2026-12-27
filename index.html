@@ -491,7 +491,19 @@
               <span class="px-2 py-1 rounded-md bg-chip text-accent">Breach check</span>
             </div>
           </div>
-          <div class="space-y-3 pt-3 border-t border-hairline">
+          <details class="case">
+          <summary class="case-summary">
+            <span class="case-open">Read the case study</span><span class="case-close">Hide the case study</span>
+            <i data-lucide="chevron-down" class="case-chevron w-4 h-4"></i>
+          </summary>
+          <dl class="case-body">
+            <div><dt>Problem</dt><dd>I was curious how password strength, entropy and leaks are actually checked, and I knew almost nothing about it.</dd></div>
+            <div><dt>Approach</dt><dd>Scores a password out of 6 from its length, character mix and patterns, and flags about 1,650 common passwords and leetspeak tricks. Built as a command-line tool, a Flask API and an offline browser app.</dd></div>
+            <div><dt>Hardest problem</dt><dd>Checking for leaks without sending the password anywhere. The browser hashes it with SHA-1 and sends only the first 5 characters to the Have I Been Pwned range API, then compares the rest on the device.</dd></div>
+            <div><dt>Outcome</dt><dd>81 passing tests. A leaked password scores 0 out of 6. Everything works offline except the leak check.</dd></div>
+          </dl>
+        </details>
+        <div class="space-y-3 pt-3 border-t border-hairline">
             <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
               <span class="px-2 py-1 rounded-md bg-chip">Python</span>
               <span class="px-2 py-1 rounded-md bg-chip">Flask</span>
@@ -538,7 +550,19 @@
               <span class="px-2 py-1 rounded-md bg-chip text-accent">Offline PWA</span>
             </div>
           </div>
-          <div class="space-y-3 pt-3 border-t border-hairline">
+          <details class="case">
+          <summary class="case-summary">
+            <span class="case-open">Read the case study</span><span class="case-close">Hide the case study</span>
+            <i data-lucide="chevron-down" class="case-chevron w-4 h-4"></i>
+          </summary>
+          <dl class="case-body">
+            <div><dt>Problem</dt><dd>Scientific calculators are everywhere, but most have no graphs and no learning features.</dd></div>
+            <div><dt>Approach</dt><dd>A Python engine that runs in the browser through Pyodide (WebAssembly): 1,250 functions in 54 categories, 266 constants, 2D graphs of up to 6 equations, 3D surface graphs, and a Learn tab with step-by-step explanations and practice problems.</dd></div>
+            <div><dt>Hardest problem</dt><dd>Adding graphs and learning features on top of a calculator and still keeping it fully offline. A known limit: the 2D graph samples points, so two roots very close together can be missed.</dd></div>
+            <div><dt>Outcome</dt><dd>An installable offline app (PWA) with 26,812 self-test checks. Those checks compare each function with its own recorded examples, so they are not independent tests.</dd></div>
+          </dl>
+        </details>
+        <div class="space-y-3 pt-3 border-t border-hairline">
             <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
               <span class="px-2 py-1 rounded-md bg-chip">Python</span>
               <span class="px-2 py-1 rounded-md bg-chip">Pyodide</span>
@@ -574,15 +598,27 @@
             </div>
             <h3 class="text-lg font-bold">Restaurant Ratings Analysis &amp; Prediction</h3>
             <p class="text-sm text-secondary-token leading-relaxed">
-              Three-level internship project on 9,551 restaurants: cleaning, analysis, feature engineering and regression. Random Forest scored best; vote count drives most of its accuracy.
+              Three-level internship project on 9,551 restaurants: cleaning, analysis, feature engineering and regression. Random Forest scored best.
             </p>
             <div class="flex flex-wrap gap-2 font-mono text-xs">
               <span class="px-2 py-1 rounded-md bg-chip text-accent">9,551 × 21 data</span>
-              <span class="px-2 py-1 rounded-md bg-chip text-accent">R² ≈ 0.94</span>
+              <span class="px-2 py-1 rounded-md bg-chip text-accent">MAE 0.237</span>
               <span class="px-2 py-1 rounded-md bg-chip text-accent">3 models</span>
             </div>
           </div>
-          <div class="space-y-3 pt-3 border-t border-hairline">
+          <details class="case">
+          <summary class="case-summary">
+            <span class="case-open">Read the case study</span><span class="case-close">Hide the case study</span>
+            <i data-lucide="chevron-down" class="case-chevron w-4 h-4"></i>
+          </summary>
+          <dl class="case-body">
+            <div><dt>Problem</dt><dd>Find out what goes with higher restaurant ratings, and try to predict a rating from a restaurant's features.</dd></div>
+            <div><dt>Approach</dt><dd>Cleaned a 9,551 × 21 dataset (9 missing cuisines marked “Unknown”), compared services, price range and cuisines, then trained Linear Regression, Decision Tree and Random Forest models on an 80/20 split.</dd></div>
+            <div><dt>Key finding</dt><dd>Restaurants with table booking average 3.44 against 2.56 without it, and with online delivery 3.25 against 2.47. These go together with higher ratings, which does not prove one causes the other.</dd></div>
+            <div><dt>Outcome</dt><dd>Random Forest gave the lowest errors (MAE 0.237, MSE 0.133). Linear Regression was far worse (MAE 1.075, MSE 1.676).</dd></div>
+          </dl>
+        </details>
+        <div class="space-y-3 pt-3 border-t border-hairline">
             <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
               <span class="px-2 py-1 rounded-md bg-chip">Python</span>
               <span class="px-2 py-1 rounded-md bg-chip">Pandas</span>
@@ -628,7 +664,19 @@
               <span class="px-2 py-1 rounded-md bg-chip text-accent">0 credentials stored</span>
             </div>
           </div>
-          <div class="space-y-3 pt-3 border-t border-hairline">
+          <details class="case">
+          <summary class="case-summary">
+            <span class="case-open">Read the case study</span><span class="case-close">Hide the case study</span>
+            <i data-lucide="chevron-down" class="case-chevron w-4 h-4"></i>
+          </summary>
+          <dl class="case-body">
+            <div><dt>Problem</dt><dd>See how easily people respond to a convincing phishing email, and how a missing permission check lets users reach things they should not.</dd></div>
+            <div><dt>Approach</dt><dd>A fake “Urgent: Account Verification Required” email led to a static fake login page with a disclaimer and no backend. 16 participants, all told beforehand it was an awareness exercise, answered an anonymous Google Form. The second study is a broken access control case with a role-based (RBAC) fix.</dd></div>
+            <div><dt>Key finding</dt><dd>6 of the 16 (37.5%) clicked. In the survey, 75% said they suspected phishing, 56.3% mentioned fear of suspension and 43.8% mentioned urgency.</dd></div>
+            <div><dt>Outcome</dt><dd>Educational only, and no credentials were collected. Two written reports (9 and 7 pages).</dd></div>
+          </dl>
+        </details>
+        <div class="space-y-3 pt-3 border-t border-hairline">
             <div class="flex flex-wrap gap-2 font-mono text-xs text-muted-token">
               <span class="px-2 py-1 rounded-md bg-chip">Social Engineering</span>
               <span class="px-2 py-1 rounded-md bg-chip">RBAC</span>
@@ -1428,7 +1476,7 @@
               <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Password-Strength-Checker" target="_blank" rel="noopener">github.com/biman-cybersec/Password-Strength-Checker</a></div></li>
             <li><strong>SciCalc</strong> <span class="font-mono">(Python, Pyodide, JavaScript, PWA)</span>: Offline scientific calculator with 1,250 functions and 266 constants, running a Python engine in the browser via WebAssembly; 26,812 automated self-test checks.
               <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/SciCalc---Scientific-Calculator" target="_blank" rel="noopener">github.com/biman-cybersec/SciCalc---Scientific-Calculator</a></div></li>
-            <li><strong>Restaurant Ratings Analysis &amp; Prediction</strong> <span class="font-mono">(Python, Pandas, Scikit-Learn)</span>: Cleaning, analysis and regression on 9,551 restaurants. Random Forest scored best; vote count drives most of its accuracy.
+            <li><strong>Restaurant Ratings Analysis &amp; Prediction</strong> <span class="font-mono">(Python, Pandas, Scikit-Learn)</span>: Cleaning, analysis and regression on 9,551 restaurants. Random Forest scored best.
               <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Data-Science-Internship" target="_blank" rel="noopener">github.com/biman-cybersec/Data-Science-Internship</a></div></li>
             <li><strong>Phishing Awareness Simulation &amp; Access Control Study</strong> <span class="font-mono">(Social engineering, RBAC)</span>: Ethical simulation with 16 informed participants and no credentials stored, plus a broken access control case study with a role-based fix.
               <div class="font-mono mt-0.5"><a href="https://github.com/biman-cybersec/Cyber-Security-Internship" target="_blank" rel="noopener">github.com/biman-cybersec/Cyber-Security-Internship</a></div></li>
