@@ -533,6 +533,7 @@ updateCSSPreview();
 // ============================================================================
 // Certificate folder: unzip animation + page-turn viewer.
 // TO ADD A CERTIFICATE: put the image (about 1500px wide .jpg) in assets/certificates/, then add one line to CERTS below.
+// "r" is the picture's width divided by its height (it keeps the page the right shape while it turns).
 // "verify" is optional (a link where people can check the certificate online).
 // Also update the numbers in the About section and the Online courses card if you want them to match.
 // ============================================================================
@@ -541,26 +542,26 @@ updateCSSPreview();
   if (!root) return;
   const V = 'https://coursera.org/verify/';
   const CERTS = [
-    { file: 'eduskills-google-ai-ml.jpg', title: 'Google AI-ML virtual internship', issuer: 'EduSkills with Google', date: 'Oct – Dec 2026' },
-    { file: 'eduskills-ethical-hacking.jpg', title: 'Ethical Hacking virtual internship', issuer: 'EduSkills', date: 'Issued 2 Oct 2026' },
-    { file: 'eduskills-ai-in-cyber-security.jpg', title: 'AI in Cyber Security virtual internship', issuer: 'EduSkills', date: 'Issued 28 Jul 2026' },
-    { file: 'cognifyz-data-science-internship.jpg', title: 'Data Science internship', issuer: 'Cognifyz Technologies', date: '6 Apr – 6 May 2026' },
-    { file: 'skill-ladders-internship-completion.jpg', title: 'Cyber Security internship', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
-    { file: 'skill-ladders-course-completion.jpg', title: 'Cyber Security course completion', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
-    { file: 'isro-aiml-geodata.jpg', title: 'AI/ML for Geodata Analysis (participation)', issuer: 'ISRO, IIRS Dehradun', date: '19 – 23 Aug 2024' },
-    { file: 'ibm-cybersecurity-essentials.jpg', title: 'Introduction to Cybersecurity Essentials', issuer: 'IBM, on Coursera', date: '18 Nov 2025', verify: V + 'WPH0ZECG5DTT' },
-    { file: 'ibm-cybersecurity-tools-cyberattacks.jpg', title: 'Introduction to Cybersecurity Tools & Cyberattacks', issuer: 'IBM, on Coursera', date: '9 May 2026', verify: V + '2YY7XZER82PR' },
-    { file: 'microsoft-foundations-ai-ml.jpg', title: 'Foundations of AI and Machine Learning', issuer: 'Microsoft, on Coursera', date: '27 Dec 2025', verify: V + 'UXOHH9SLV5VR' },
-    { file: 'microsoft-ai-ml-algorithms.jpg', title: 'AI and Machine Learning Algorithms and Techniques', issuer: 'Microsoft, on Coursera', date: '28 Dec 2025', verify: V + 'VB7FB9TAAH4C' },
-    { file: 'duke-programming-fundamentals.jpg', title: 'Programming Fundamentals', issuer: 'Duke University, on Coursera', date: '7 Dec 2025', verify: V + 'SZC9M4OVKJRN' },
-    { file: 'uci-computer-hardware-software.jpg', title: 'Computer Hardware and Software', issuer: 'University of California, Irvine, on Coursera', date: '4 Feb 2026', verify: V + 'A7KCMCKUJ3K3' },
-    { file: 'critical-thinking-and-logic.jpg', title: 'Critical Thinking & Logic: Real-World Skills', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'LYV0ARDCHXHM' },
-    { file: 'critical-thinking-better-decisions.jpg', title: 'Critical Thinking for Better Decisions in the ChatGPT Era', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'L0MXLVKXK5L8' },
-    { file: 'think-critically-deductive-reasoning.jpg', title: 'Think Critically: Deductive Reasoning and Mental Models', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'SX2BJIXEVJL1' },
-    { file: 'google-workspace-with-gemini.jpg', title: 'Introduction to Google Workspace with Gemini', issuer: 'Google Cloud, on Coursera', date: '18 Nov 2025', verify: V + '2J34CNTAG6JJ' },
-    { file: 'skillup-spreadsheet-applications.jpg', title: 'Get Started with Spreadsheet Applications: Excel', issuer: 'SkillUp, on Coursera', date: '12 Nov 2025', verify: V + 'GL6XKZY0LM7B' },
-    { file: 'skillup-messaging-collaboration.jpg', title: 'Get Started with Messaging & Collaboration Apps', issuer: 'SkillUp, on Coursera', date: '14 Nov 2025', verify: V + '3JYM86SC9R3R' },
-    { file: 'coursera-project-powerpoint.jpg', title: 'Getting Started with Microsoft PowerPoint (guided project)', issuer: 'Coursera Project Network', date: '18 Nov 2025', verify: V + '7W57XTHLEJ3B' },
+    { file: 'eduskills-google-ai-ml.jpg', r: 0.708, title: 'Google AI-ML virtual internship', issuer: 'EduSkills with Google', date: 'Oct – Dec 2026' },
+    { file: 'eduskills-ethical-hacking.jpg', r: 1.414, title: 'Ethical Hacking virtual internship', issuer: 'EduSkills', date: 'Issued 2 Oct 2026' },
+    { file: 'eduskills-ai-in-cyber-security.jpg', r: 1.414, title: 'AI in Cyber Security virtual internship', issuer: 'EduSkills', date: 'Issued 28 Jul 2026' },
+    { file: 'cognifyz-data-science-internship.jpg', r: 0.773, title: 'Data Science internship', issuer: 'Cognifyz Technologies', date: '6 Apr – 6 May 2026' },
+    { file: 'skill-ladders-internship-completion.jpg', r: 1.416, title: 'Cyber Security internship', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
+    { file: 'skill-ladders-course-completion.jpg', r: 1.416, title: 'Cyber Security course completion', issuer: 'Skill Ladders × Kshitij 2026, IIT Kharagpur', date: '26 Feb 2026' },
+    { file: 'isro-aiml-geodata.jpg', r: 1.414, title: 'AI/ML for Geodata Analysis (participation)', issuer: 'ISRO, IIRS Dehradun', date: '19 – 23 Aug 2024' },
+    { file: 'ibm-cybersecurity-essentials.jpg', r: 1.294, title: 'Introduction to Cybersecurity Essentials', issuer: 'IBM, on Coursera', date: '18 Nov 2025', verify: V + 'WPH0ZECG5DTT' },
+    { file: 'ibm-cybersecurity-tools-cyberattacks.jpg', r: 1.294, title: 'Introduction to Cybersecurity Tools & Cyberattacks', issuer: 'IBM, on Coursera', date: '9 May 2026', verify: V + '2YY7XZER82PR' },
+    { file: 'microsoft-foundations-ai-ml.jpg', r: 1.294, title: 'Foundations of AI and Machine Learning', issuer: 'Microsoft, on Coursera', date: '27 Dec 2025', verify: V + 'UXOHH9SLV5VR' },
+    { file: 'microsoft-ai-ml-algorithms.jpg', r: 1.294, title: 'AI and Machine Learning Algorithms and Techniques', issuer: 'Microsoft, on Coursera', date: '28 Dec 2025', verify: V + 'VB7FB9TAAH4C' },
+    { file: 'duke-programming-fundamentals.jpg', r: 1.294, title: 'Programming Fundamentals', issuer: 'Duke University, on Coursera', date: '7 Dec 2025', verify: V + 'SZC9M4OVKJRN' },
+    { file: 'uci-computer-hardware-software.jpg', r: 1.294, title: 'Computer Hardware and Software', issuer: 'University of California, Irvine, on Coursera', date: '4 Feb 2026', verify: V + 'A7KCMCKUJ3K3' },
+    { file: 'critical-thinking-and-logic.jpg', r: 1.294, title: 'Critical Thinking & Logic: Real-World Skills', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'LYV0ARDCHXHM' },
+    { file: 'critical-thinking-better-decisions.jpg', r: 1.294, title: 'Critical Thinking for Better Decisions in the ChatGPT Era', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'L0MXLVKXK5L8' },
+    { file: 'think-critically-deductive-reasoning.jpg', r: 1.294, title: 'Think Critically: Deductive Reasoning and Mental Models', issuer: 'Deep Teaching Solutions, on Coursera', date: '9 May 2026', verify: V + 'SX2BJIXEVJL1' },
+    { file: 'google-workspace-with-gemini.jpg', r: 1.294, title: 'Introduction to Google Workspace with Gemini', issuer: 'Google Cloud, on Coursera', date: '18 Nov 2025', verify: V + '2J34CNTAG6JJ' },
+    { file: 'skillup-spreadsheet-applications.jpg', r: 1.294, title: 'Get Started with Spreadsheet Applications: Excel', issuer: 'SkillUp, on Coursera', date: '12 Nov 2025', verify: V + 'GL6XKZY0LM7B' },
+    { file: 'skillup-messaging-collaboration.jpg', r: 1.294, title: 'Get Started with Messaging & Collaboration Apps', issuer: 'SkillUp, on Coursera', date: '14 Nov 2025', verify: V + '3JYM86SC9R3R' },
+    { file: 'coursera-project-powerpoint.jpg', r: 1.294, title: 'Getting Started with Microsoft PowerPoint (guided project)', issuer: 'Coursera Project Network', date: '18 Nov 2025', verify: V + '7W57XTHLEJ3B' },
   ];
   const BASE = 'assets/certificates/';
   const N = CERTS.length;
@@ -574,13 +575,22 @@ updateCSSPreview();
   root.querySelectorAll('.cf-count').forEach((e) => { e.textContent = String(N); });
 
   const makeSheet = (i) => {
+    const c = CERTS[i];
     const s = document.createElement('div');
     s.className = 'sheet';
+    s.style.setProperty('--r', c.r || 1.414);
+    const front = document.createElement('div'); front.className = 'face front';
     const im = new Image();
-    im.src = BASE + CERTS[i].file;
-    im.alt = `${CERTS[i].title}, ${CERTS[i].issuer}`;
+    im.src = BASE + c.file;
+    im.alt = `${c.title}, ${c.issuer}`;
     im.decoding = 'async';
-    s.appendChild(im);
+    im.addEventListener('load', () => { if (im.naturalWidth) s.style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(3)); });
+    const shade = document.createElement('span'); shade.className = 'shade';
+    front.append(im, shade);
+    const back = document.createElement('div'); back.className = 'face back';
+    const shadeB = document.createElement('span'); shadeB.className = 'shade';
+    back.appendChild(shadeB);
+    s.append(front, back);
     return s;
   };
 
