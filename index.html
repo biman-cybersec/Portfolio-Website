@@ -232,7 +232,7 @@
     </section>
 
     <!-- TOOLS STRIP. Only tools used in the projects above. To change the list, edit BOTH <ul> blocks
-         (the second one is a copy that makes the loop seamless). The button pauses the scrolling. -->
+         (the second one is a copy that makes the loop seamless). -->
     <div id="ticker" class="ticker" role="region" aria-label="Tools I have used in my projects">
       <div class="ticker-mask">
         <div class="ticker-track">
@@ -240,12 +240,6 @@
           <ul class="ticker-list ticker-copy" aria-hidden="true"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>Flask</li><li>Pandas</li><li>Scikit-Learn</li><li>Matplotlib</li><li>Pytest</li><li>Pyodide</li><li>WebAssembly</li><li>PWA</li><li>Git &amp; GitHub</li></ul>
         </div>
       </div>
-      <button id="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause the scrolling tools list"
-        class="ticker-toggle btn-glass px-3 py-2 font-mono text-xs flex items-center gap-1.5">
-        <i data-lucide="pause" class="w-3.5 h-3.5 ticker-icon-pause"></i>
-        <i data-lucide="play" class="w-3.5 h-3.5 ticker-icon-play"></i>
-        <span class="ticker-label">Pause</span>
-      </button>
     </div>
 
     <!-- 2. BENTO-GRID OVERVIEW & CORE METRICS -->
@@ -375,6 +369,36 @@
               <span>View GitHub profile</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
+        </div>
+
+        <!-- Bento Card 5: Live GitHub data (12 Cols). js/main.js reads the public GitHub API for the username in data-user.
+             No login or token is used. If GitHub cannot be reached, a short message is shown instead. -->
+        <div id="gh-live" data-user="biman-cybersec" class="md:col-span-12 bento-card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-base sm:text-lg flex items-center gap-2.5"><i data-lucide="activity" class="w-5 h-5 text-accent"></i>Live from GitHub</h4>
+            <span class="font-mono text-xs text-muted-token" id="gh-status">Loading…</span>
+          </div>
+          <div id="gh-body" class="space-y-6" hidden>
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div><dd class="font-display text-4xl text-accent" id="gh-repos">–</dd><dt class="font-mono text-xs uppercase tracking-wider text-muted-token mt-1">Public repos</dt></div>
+              <div><dd class="font-display text-4xl text-accent" id="gh-stars">–</dd><dt class="font-mono text-xs uppercase tracking-wider text-muted-token mt-1">Stars received</dt></div>
+              <div><dd class="font-display text-4xl text-accent" id="gh-langs">–</dd><dt class="font-mono text-xs uppercase tracking-wider text-muted-token mt-1">Languages used</dt></div>
+              <div><dd class="font-display text-4xl text-accent" id="gh-last">–</dd><dt class="font-mono text-xs uppercase tracking-wider text-muted-token mt-1">Last push</dt></div>
+            </dl>
+            <div class="space-y-2">
+              <p class="font-mono text-xs uppercase tracking-wider text-muted-token">Languages across my repositories</p>
+              <div id="gh-bar" class="gh-bar" role="img" aria-label="Language share across public repositories"></div>
+              <ul id="gh-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-secondary-token"></ul>
+            </div>
+            <div class="space-y-2">
+              <p class="font-mono text-xs uppercase tracking-wider text-muted-token">Recently updated</p>
+              <ul id="gh-recent" class="grid grid-cols-1 md:grid-cols-3 gap-3"></ul>
+            </div>
+          </div>
+          <p id="gh-fail" class="text-sm text-secondary-token" hidden>
+            Live data is not available right now. You can see everything on the
+            <a href="https://github.com/biman-cybersec" target="_blank" rel="noopener" class="text-accent hover:underline">GitHub profile</a>.
+          </p>
         </div>
       </div>
     </section>

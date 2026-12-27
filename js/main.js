@@ -430,19 +430,6 @@ updateCSSPreview();
 })();
 
 
-// Tools strip: pause / play button
-(function () {
-  const strip = document.getElementById('ticker');
-  const btn = document.getElementById('ticker-toggle');
-  if (!strip || !btn) return;
-  btn.addEventListener('click', () => {
-    const paused = strip.classList.toggle('is-paused');
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.setAttribute('aria-label', paused ? 'Play the scrolling tools list' : 'Pause the scrolling tools list');
-    btn.querySelector('.ticker-label').textContent = paused ? 'Play' : 'Pause';
-  });
-})();
-
 // Back-to-top button: shown after scrolling down one screen
 (function () {
   const btn = document.getElementById('back-to-top');
@@ -460,4 +447,85 @@ updateCSSPreview();
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
   update();
+})();
+
+// Live GitHub card: reads public data from the GitHub API (no login, no token).
+// Results are kept in the browser for one hour so the site never uses up GitHub's request limit.
+(function () {
+  const root = document.getElementById('gh-live');
+  if (!root) return;
+  const user = root.dataset.user;
+  const KEY = 'gh-live-v1-' + user, TTL = 60 * 60 * 1000;
+  const $ = (id) => document.getElementById(id);
+
+  const ago = (iso) => {
+    const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (d <= 0) return 'today';
+    if (d === 1) return 'yesterday';
+    if (d < 30) return d + ' days ago';
+    const m = Math.floor(d / 30);
+    return m < 12 ? m + (m === 1 ? ' month ago' : ' months ago') : Math.floor(m / 12) + ' yr ago';
+  };
+
+  const fail = () => { $('gh-status').textContent = ''; $('gh-body').hidden = true; $('gh-fail').hidden = false; };
+
+  function render(data) {
+    const repos = (data.repos || []).filter((r) => !r.fork);
+    $('gh-repos').textContent = String(data.user.public_repos ?? repos.length);
+    $('gh-stars').textContent = String(repos.reduce((n, r) => n + (r.stargazers_count || 0), 0));
+
+    const langs = {};
+    repos.forEach((r) => { if (r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
+    const list = Object.entries(langs).sort((a, b) => b[1] - a[1]);
+    const total = list.reduce((n, l) => n + l[1], 0) || 1;
+    $('gh-langs').textContent = String(list.length);
+
+    const bar = $('gh-bar'), legend = $('gh-legend');
+    bar.textContent = ''; legend.textContent = '';
+    list.forEach(([name, count], i) => {
+      const alpha = Math.max(0.25, 1 - i * 0.18);
+      const color = `rgb(var(--accent-rgb) / ${alpha.toFixed(2)})`;
+      const seg = document.createElement('span');
+      seg.style.width = (count / total * 100) + '%'; seg.style.background = color; seg.title = name;
+      bar.appendChild(seg);
+      const li = document.createElement('li');
+      const dot = document.createElement('span'); dot.className = 'gh-dot'; dot.style.background = color;
+      li.append(dot, `${name} ${Math.round(count / total * 100)}%`);
+      legend.appendChild(li);
+    });
+
+    const byPush = repos.slice().sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+    if (byPush[0]) $('gh-last').textContent = ago(byPush[0].pushed_at).replace(' ago', '');
+    const recent = $('gh-recent'); recent.textContent = '';
+    byPush.slice(0, 3).forEach((r) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'block p-3 rounded-xl border border-hairline hover:border-accent/50 transition-colors';
+      if (typeof r.html_url === 'string' && r.html_url.startsWith('https://github.com/')) a.href = r.html_url;
+      a.target = '_blank'; a.rel = 'noopener';
+      const n = document.createElement('span'); n.className = 'block text-sm font-semibold break-all'; n.textContent = r.name;
+      const m = document.createElement('span'); m.className = 'block text-xs font-mono text-muted-token mt-0.5';
+      m.textContent = (r.language ? r.language + ' • ' : '') + 'updated ' + ago(r.pushed_at);
+      a.append(n, m); li.appendChild(a); recent.appendChild(li);
+    });
+    $('gh-status').textContent = 'From the public GitHub API';
+    $('gh-body').hidden = false;
+  }
+
+  (async function () {
+    let data = null;
+    try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < TTL) data = c.d; } catch (e) {}
+    if (!data) {
+      try {
+        const [u, r] = await Promise.all([
+          fetch(`https://api.github.com/users/${user}`),
+          fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`),
+        ]);
+        if (!u.ok || !r.ok) throw new Error('GitHub API ' + u.status + '/' + r.status);
+        data = { user: await u.json(), repos: await r.json() };
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
+      } catch (e) { fail(); return; }
+    }
+    try { render(data); } catch (e) { fail(); }
+  })();
 })();

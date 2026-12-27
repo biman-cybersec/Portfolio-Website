@@ -660,7 +660,7 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
 
 
 /* ==========================================================================
-   TOOLS STRIP (scrolling list with a pause button) AND BACK-TO-TOP BUTTON
+   TOOLS STRIP (scrolling list) AND BACK-TO-TOP BUTTON
    ========================================================================== */
 .ticker { display: flex; align-items: center; gap: 1rem; }
 .ticker-mask {
@@ -677,14 +677,11 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
 .ticker-list li::after { content: "•"; margin: 0 1.1rem; color: rgb(var(--accent-rgb)); }
 .ticker-list li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--text-muted); }
 @keyframes tickerMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker:hover .ticker-track, .ticker.is-paused .ticker-track { animation-play-state: paused; }
-.ticker-toggle .ticker-icon-play, .ticker.is-paused .ticker-icon-pause { display: none; }
-.ticker.is-paused .ticker-icon-play { display: inline-block; }
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; width: auto; }
   .ticker-mask { overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .ticker-list { flex-wrap: wrap; flex-shrink: 1; }
-  .ticker-copy, .ticker-toggle { display: none !important; }
+  .ticker-copy { display: none !important; }
 }
 
 .back-to-top {
@@ -695,3 +692,8 @@ html.rv-on .rv.rv-left.is-in { animation-name: rvLeft; }
 .back-to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
 @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
 @media print { .back-to-top, .ticker { display: none !important; } }
+
+/* Live GitHub card: stacked language bar */
+.gh-bar { display: flex; height: 0.6rem; border-radius: 999px; overflow: hidden; background: var(--chip-bg, rgb(148 163 184 / 0.15)); }
+.gh-bar > span { display: block; height: 100%; }
+.gh-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.4rem; }
